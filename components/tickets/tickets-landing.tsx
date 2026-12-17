@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
@@ -33,6 +33,32 @@ type PreviewOption = "option-1" | "option-2" | "option-3"
 
 function formatPrice(price: number) {
   return `$${price.toFixed(2)}`
+}
+
+function UniverseInlineWidget() {
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+    container.innerHTML = ""
+    const script = document.createElement("script")
+    script.src = "https://www.universe.com/embed2.js"
+    script.async = true
+    script.setAttribute("data-widget-type", "universe-ticket")
+    script.setAttribute("data-target-type", "time-slots")
+    script.setAttribute("data-target-id", "P5MGXT")
+    script.setAttribute(
+      "data-state",
+      "buttonColor=%233A66E5&buttonText=Get%20Tickets"
+    )
+    container.appendChild(script)
+    return () => {
+      container.innerHTML = ""
+    }
+  }, [])
+
+  return <div ref={containerRef} className="min-h-[120px] w-full" />
 }
 
 export function TicketsLanding() {
@@ -193,7 +219,7 @@ export function TicketsLanding() {
               >
                 <TabsList className="grid w-full grid-cols-1 gap-1 !h-auto sm:grid-cols-3">
                   <TabsTrigger value="option-1" className="w-full py-2 text-xs">
-                    Option 1: In-Page Pop-up
+                    Option 1: Universe Inline Widget
                   </TabsTrigger>
                   <TabsTrigger value="option-2" className="w-full py-2 text-xs">
                     Option 2: Universe Embed Button
@@ -203,13 +229,11 @@ export function TicketsLanding() {
                   </TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="option-1" className="pt-3">
+                <TabsContent value="option-1" className="pt-3 space-y-3">
                   <p className="text-xs text-muted-foreground">
-                    All 16 ticket tiers appear below. Clicking{" "}
-                    <span className="font-medium text-foreground">Buy Ticket</span>{" "}
-                    opens a visual ticket summary pop-up right on this page without
-                    redirecting.
+                    Renders the Universe.com inline ticket widget directly on the page.
                   </p>
+                  <UniverseInlineWidget />
                 </TabsContent>
 
                 <TabsContent value="option-2" className="pt-3 space-y-3">
@@ -260,7 +284,7 @@ export function TicketsLanding() {
               </p>
             </div>
             <Badge variant="outline">
-              {activeOption === "option-1" && "Option 1: In-Page Pop-up"}
+              {activeOption === "option-1" && "Option 1: Universe Inline Widget"}
               {activeOption === "option-2" && "Option 2: Universe Embed"}
               {activeOption === "option-3" && "Option 3: Universe Trigger"}
             </Badge>
