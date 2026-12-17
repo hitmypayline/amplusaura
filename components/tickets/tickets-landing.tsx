@@ -290,7 +290,7 @@ export function TicketsLanding() {
           </div>
 
           <div className="p-5 space-y-4">
-            <DialogHeader className="space-y-1.5 text-left">
+            <DialogHeader className="items-center space-y-1.5 text-center">
               <DialogTitle className="text-base sm:text-lg">
                 {EVENT_INFO.title}
               </DialogTitle>
