@@ -1,0 +1,483 @@
+"use client"
+
+import { useState } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import Script from "next/script"
+import { CalendarDays, MapPin, Minus, Plus, Ticket } from "lucide-react"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Separator } from "@/components/ui/separator"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+import { EVENT_INFO, TICKET_TIERS, type TicketTier } from "./tickets-data"
+
+type PreviewOption = "option-1" | "option-2" | "option-3"
+
+function formatPrice(price: number) {
+  return `$${price.toFixed(2)}`
+}
+
+export function TicketsLanding() {
+  const [posterModalOpen, setPosterModalOpen] = useState(true)
+  const [activeOption, setActiveOption] = useState<PreviewOption>("option-1")
+  const [selectedTier, setSelectedTier] = useState<TicketTier | null>(null)
+  const [quantity, setQuantity] = useState(1)
+  const [previewConfirmed, setPreviewConfirmed] = useState(false)
+
+  function handleOpenTicketModal(tier: TicketTier) {
+    setSelectedTier(tier)
+    setQuantity(1)
+    setPreviewConfirmed(false)
+  }
+
+  function handlePosterBuyClick() {
+    setPosterModalOpen(false)
+    if (activeOption === "option-1") {
+      handleOpenTicketModal(TICKET_TIERS[0])
+      return
+    }
+    const el = document.getElementById("tickets-section")
+    el?.scrollIntoView({ behavior: "smooth" })
+  }
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Script src="https://www.universe.com/embed2.js" strategy="afterInteractive" />
+
+      <style>{`
+        a.unii-listing-button {
+          display: inline-block;
+          margin-bottom: 0;
+          text-align: center;
+          vertical-align: middle;
+          box-sizing: border-box;
+          text-decoration: none;
+          font-family: sans-serif;
+        }
+        a.unii-medium {
+          padding: 11px 19px;
+          font-size: 17.5px;
+          border-radius: 6px;
+          line-height: 20px;
+        }
+        a.unii-small {
+          padding: 6px 10px;
+          font-size: 13px;
+          border-radius: 3px;
+          line-height: 16px;
+        }
+        a.unii-custom {
+          cursor: pointer;
+          box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.2),
+            0 1px 2px rgba(0,0,0,0.05);
+          color: #fff;
+          text-shadow: 0 -1px 0 rgba(0,0,0,0.25);
+          background-color: #3A66E5;
+          background-repeat: repeat-x;
+          border-color: rgba(0,0,0,0.1) rgba(0,0,0,0.1) rgba(0,0,0,0.25);
+        }
+        a.Light { color: #FFF; }
+        a.Light:hover { color: #FFF; }
+        a.Dark { color: #000; }
+        a.Dark:hover { color: #000; }
+      `}</style>
+
+      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <Ticket className="size-4 text-muted-foreground" />
+            <span className="text-sm font-medium tracking-tight">
+              {EVENT_INFO.title}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setPosterModalOpen(true)}
+            >
+              View Event Poster
+            </Button>
+            <Link
+              href="/home"
+              className="inline-flex h-8 items-center rounded-md px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              Original Page
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <section className="grid gap-8 lg:grid-cols-[340px_1fr] lg:items-start">
+          <div className="overflow-hidden rounded-lg border border-border bg-card">
+            <div className="relative aspect-[4/5] w-full">
+              <Image
+                src={EVENT_INFO.posterSrc}
+                alt={EVENT_INFO.title}
+                fill
+                priority
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-5">
+            <div className="space-y-2">
+              <Badge variant="secondary">{EVENT_INFO.subtitle}</Badge>
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                {EVENT_INFO.title}
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                {EVENT_INFO.host} • {EVENT_INFO.matchup}
+              </p>
+            </div>
+
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {EVENT_INFO.description}
+            </p>
+
+            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <CalendarDays className="size-4 text-foreground/70" />
+                <span>{EVENT_INFO.date}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="size-4 text-foreground/70" />
+                <span>
+                  {EVENT_INFO.venue}, {EVENT_INFO.address}
+                </span>
+              </div>
+            </div>
+
+            <Separator />
+
+            <div className="rounded-lg border border-border bg-card/50 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-sm font-medium">
+                    Preview Purchase Flow Options
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Switch between the 3 options below to compare how each looks and works.
+                  </p>
+                </div>
+              </div>
+
+              <Tabs
+                value={activeOption}
+                onValueChange={(val) => setActiveOption(val as PreviewOption)}
+              >
+                <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto">
+                  <TabsTrigger value="option-1" className="py-1.5 text-xs">
+                    Option 1: In-Page Pop-up
+                  </TabsTrigger>
+                  <TabsTrigger value="option-2" className="py-1.5 text-xs">
+                    Option 2: Universe Embed Button
+                  </TabsTrigger>
+                  <TabsTrigger value="option-3" className="py-1.5 text-xs">
+                    Option 3: Universe Trigger Link
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="option-1" className="pt-3">
+                  <p className="text-xs text-muted-foreground">
+                    All 16 ticket tiers appear below. Clicking{" "}
+                    <span className="font-medium text-foreground">Buy Ticket</span>{" "}
+                    opens a visual ticket summary pop-up right on this page without
+                    redirecting.
+                  </p>
+                </TabsContent>
+
+                <TabsContent value="option-2" className="pt-3 space-y-3">
+                  <p className="text-xs text-muted-foreground">
+                    Uses the Universe.com embedded{" "}
+                    <span className="font-medium text-foreground">Get Tickets</span>{" "}
+                    button with <code className="text-foreground">embed2.js</code>.
+                  </p>
+                  <div>
+                    <a
+                      className="unii-listing-button unii-custom unii-medium Light"
+                      href={EVENT_INFO.universeEmbedUrl}
+                      style={{ backgroundColor: "#3A66E5" }}
+                    >
+                      Get Tickets
+                    </a>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="option-3" className="pt-3 space-y-3">
+                  <p className="text-xs text-muted-foreground">
+                    Uses the Universe.com direct trigger URL (
+                    <code className="text-foreground">?unii-trigger-open=P5MGXT</code>)
+                    to launch ticket checkout.
+                  </p>
+                  <div>
+                    <a
+                      href={EVENT_INFO.universeTriggerUrl}
+                      className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                    >
+                      Buy Ticket
+                    </a>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </section>
+
+        <section id="tickets-section" className="mt-12 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
+            <div>
+              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                Tickets &amp; Sponsorships
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Select your pass, memorabilia, vendor booth, or sponsorship tier.
+              </p>
+            </div>
+            <Badge variant="outline">
+              {activeOption === "option-1" && "Option 1: In-Page Pop-up"}
+              {activeOption === "option-2" && "Option 2: Universe Embed"}
+              {activeOption === "option-3" && "Option 3: Universe Trigger"}
+            </Badge>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TICKET_TIERS.map((tier) => (
+              <Card key={tier.id} className="flex flex-col justify-between">
+                <CardHeader className="space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <CardTitle className="text-base leading-snug">
+                      {tier.name}
+                    </CardTitle>
+                    {tier.badge ? (
+                      <Badge variant="secondary" className="shrink-0">
+                        {tier.badge}
+                      </Badge>
+                    ) : null}
+                  </div>
+                  {tier.price !== null ? (
+                    <div className="text-2xl font-semibold tracking-tight">
+                      {formatPrice(tier.price)}
+                    </div>
+                  ) : null}
+                </CardHeader>
+
+                <CardContent className="flex-1">
+                  {tier.description ? (
+                    <CardDescription className="text-sm leading-relaxed">
+                      {tier.description}
+                    </CardDescription>
+                  ) : null}
+                </CardContent>
+
+                <CardFooter className="pt-2">
+                  {activeOption === "option-1" && (
+                    <Button
+                      className="w-full"
+                      onClick={() => handleOpenTicketModal(tier)}
+                    >
+                      Buy Ticket
+                    </Button>
+                  )}
+
+                  {activeOption === "option-2" && (
+                    <a
+                      className="unii-listing-button unii-custom unii-medium Light w-full"
+                      href={EVENT_INFO.universeEmbedUrl}
+                      style={{ backgroundColor: "#3A66E5" }}
+                    >
+                      Get Tickets
+                    </a>
+                  )}
+
+                  {activeOption === "option-3" && (
+                    <a
+                      href={EVENT_INFO.universeTriggerUrl}
+                      className="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                    >
+                      Buy Ticket
+                    </a>
+                  )}
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <Dialog open={posterModalOpen} onOpenChange={setPosterModalOpen}>
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
+          <div className="relative aspect-[4/5] w-full max-h-[55vh] bg-muted">
+            <Image
+              src={EVENT_INFO.posterSrc}
+              alt={EVENT_INFO.title}
+              fill
+              priority
+              className="object-cover"
+            />
+          </div>
+
+          <div className="p-5 space-y-4">
+            <DialogHeader className="space-y-1.5 text-left">
+              <DialogTitle className="text-lg">
+                {EVENT_INFO.title}
+              </DialogTitle>
+              <DialogDescription className="text-xs leading-relaxed">
+                {EVENT_INFO.subtitle} • {EVENT_INFO.host}. {EVENT_INFO.date} at{" "}
+                {EVENT_INFO.venue} ({EVENT_INFO.address}).{" "}
+                {EVENT_INFO.description}
+              </DialogDescription>
+            </DialogHeader>
+
+            <DialogFooter className="sm:justify-stretch">
+              {activeOption === "option-2" ? (
+                <a
+                  className="unii-listing-button unii-custom unii-medium Light w-full"
+                  href={EVENT_INFO.universeEmbedUrl}
+                  style={{ backgroundColor: "#3A66E5" }}
+                  onClick={() => setPosterModalOpen(false)}
+                >
+                  Buy Ticket
+                </a>
+              ) : activeOption === "option-3" ? (
+                <a
+                  href={EVENT_INFO.universeTriggerUrl}
+                  className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                  onClick={() => setPosterModalOpen(false)}
+                >
+                  Buy Ticket
+                </a>
+              ) : (
+                <Button className="w-full" onClick={handlePosterBuyClick}>
+                  Buy Ticket
+                </Button>
+              )}
+            </DialogFooter>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={selectedTier !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedTier(null)
+            setPreviewConfirmed(false)
+          }
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          {selectedTier ? (
+            <>
+              <DialogHeader>
+                <DialogTitle>{selectedTier.name}</DialogTitle>
+                <DialogDescription>
+                  {EVENT_INFO.title} • {EVENT_INFO.date}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="space-y-4 py-2">
+                {selectedTier.description ? (
+                  <p className="text-sm text-muted-foreground">
+                    {selectedTier.description}
+                  </p>
+                ) : null}
+
+                <div className="rounded-md border border-border bg-muted/40 p-3 space-y-3">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground">Ticket Price</span>
+                    <span className="font-medium">
+                      {selectedTier.price !== null
+                        ? formatPrice(selectedTier.price)
+                        : "Inquiry / Custom"}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground">Quantity</span>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-xs"
+                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      >
+                        <Minus className="size-3" />
+                      </Button>
+                      <span className="w-6 text-center font-medium">
+                        {quantity}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-xs"
+                        onClick={() => setQuantity((q) => q + 1)}
+                      >
+                        <Plus className="size-3" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="flex items-center justify-between text-sm font-semibold">
+                    <span>Estimated Total</span>
+                    <span>
+                      {selectedTier.price !== null
+                        ? formatPrice(selectedTier.price * quantity)
+                        : "Inquiry / Custom"}
+                    </span>
+                  </div>
+                </div>
+
+                {previewConfirmed ? (
+                  <div className="rounded-md border border-border bg-muted/50 p-3 text-xs text-muted-foreground">
+                    Visual preview only: checkout is ready to be connected once you
+                    choose your preferred option.
+                  </div>
+                ) : null}
+              </div>
+
+              <DialogFooter className="gap-2 sm:justify-between">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setSelectedTier(null)}
+                >
+                  Close
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => setPreviewConfirmed(true)}
+                >
+                  {previewConfirmed ? "Summary Confirmed" : "Continue to Checkout"}
+                </Button>
+              </DialogFooter>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}

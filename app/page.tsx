@@ -1,5 +1,5 @@
-import { HomeView } from "@/components/home/home-view"
+import { TicketsLanding } from "@/components/tickets/tickets-landing"
 
 export default function Home() {
-  return <HomeView />
+  return <TicketsLanding />
 }
