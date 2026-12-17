@@ -102,26 +102,30 @@ export function TicketsLanding() {
       `}</style>
 
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <Ticket className="size-4 text-muted-foreground" />
-            <span className="text-sm font-medium tracking-tight">
-              {EVENT_INFO.title}
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2">
+            <Ticket className="size-4 shrink-0 text-muted-foreground" />
+            <span className="truncate text-sm font-medium tracking-tight">
+              <span className="sm:hidden">Draft Day</span>
+              <span className="hidden sm:inline">{EVENT_INFO.title}</span>
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Button
               variant="outline"
               size="sm"
+              className="whitespace-nowrap"
               onClick={() => setPosterModalOpen(true)}
             >
-              View Event Poster
+              <span className="sm:hidden">Poster</span>
+              <span className="hidden sm:inline">View Event Poster</span>
             </Button>
             <Link
               href="/home"
-              className="inline-flex h-8 items-center rounded-md px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:px-3"
             >
-              Original Page
+              <span className="sm:hidden">Original</span>
+              <span className="hidden sm:inline">Original Page</span>
             </Link>
           </div>
         </div>
@@ -187,14 +191,14 @@ export function TicketsLanding() {
                 value={activeOption}
                 onValueChange={(val) => setActiveOption(val as PreviewOption)}
               >
-                <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto">
-                  <TabsTrigger value="option-1" className="py-1.5 text-xs">
+                <TabsList className="grid w-full grid-cols-1 gap-1 !h-auto sm:grid-cols-3">
+                  <TabsTrigger value="option-1" className="w-full py-2 text-xs">
                     Option 1: In-Page Pop-up
                   </TabsTrigger>
-                  <TabsTrigger value="option-2" className="py-1.5 text-xs">
+                  <TabsTrigger value="option-2" className="w-full py-2 text-xs">
                     Option 2: Universe Embed Button
                   </TabsTrigger>
-                  <TabsTrigger value="option-3" className="py-1.5 text-xs">
+                  <TabsTrigger value="option-3" className="w-full py-2 text-xs">
                     Option 3: Universe Trigger Link
                   </TabsTrigger>
                 </TabsList>
