@@ -430,7 +430,7 @@ export function TicketsLanding() {
           }
         }}
       >
-        <DialogContent className="w-[calc(100%-2rem)] sm:max-w-md">
+        <DialogContent className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto sm:max-w-md">
           {selectedTier ? (
             <>
               <DialogHeader>
@@ -491,6 +491,65 @@ export function TicketsLanding() {
                         ? formatPrice(selectedTier.price * quantity)
                         : "Inquiry / Custom"}
                     </span>
+                  </div>
+                </div>
+
+                <div className="rounded-md border border-border/70 bg-muted/20 px-3 py-4 text-center space-y-3">
+                  <div className="space-y-1">
+                    <p className="text-[11px] text-muted-foreground">
+                      Language: English
+                    </p>
+                    <div className="pt-1">
+                      <p className="text-base font-bold tracking-tight">
+                        universe
+                      </p>
+                      <p className="text-[10px] italic text-muted-foreground">
+                        a ticketmaster company
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground">
+                    <a
+                      href="https://www.universe.com/privacy"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Privacy Policy
+                    </a>
+                    <a
+                      href="https://www.universe.com/privacy"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Do Not Sell Or Share My Personal Information
+                    </a>
+                    <a
+                      href="https://www.universe.com/terms"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Terms of Use
+                    </a>
+                    <a
+                      href="https://www.universe.com/cookies"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Cookie Policy
+                    </a>
+                    <a
+                      href="https://www.universe.com/cookies"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Manage My Cookies
+                    </a>
                   </div>
                 </div>
 
