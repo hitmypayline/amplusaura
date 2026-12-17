@@ -4,7 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
-import { CalendarDays, MapPin, Minus, Plus, Ticket } from "lucide-react"
+import { CalendarDays, MapPin, Minus, Plus, Ticket, X } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -331,26 +331,41 @@ export function TicketsLanding() {
       </main>
 
       <Dialog open={posterModalOpen} onOpenChange={setPosterModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
-          <div className="relative aspect-[4/5] w-full max-h-[55vh] bg-muted">
-            <Image
-              src={EVENT_INFO.posterSrc}
-              alt={EVENT_INFO.title}
-              fill
-              priority
-              className="object-cover"
-            />
+        <DialogContent
+          showCloseButton={false}
+          className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto p-0 gap-0 sm:max-w-sm"
+        >
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Close"
+            onClick={() => setPosterModalOpen(false)}
+            className="absolute top-2.5 right-2.5 z-10 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background"
+          >
+            <X className="size-4" />
+          </Button>
+
+          <div className="px-5 pt-5">
+            <div className="relative mx-auto aspect-[4/5] w-48 overflow-hidden rounded-md border border-border bg-muted sm:w-56">
+              <Image
+                src={EVENT_INFO.posterSrc}
+                alt={EVENT_INFO.title}
+                fill
+                priority
+                className="object-cover"
+              />
+            </div>
           </div>
 
           <div className="p-5 space-y-4">
             <DialogHeader className="space-y-1.5 text-left">
-              <DialogTitle className="text-lg">
+              <DialogTitle className="text-base sm:text-lg">
                 {EVENT_INFO.title}
               </DialogTitle>
               <DialogDescription className="text-xs leading-relaxed">
                 {EVENT_INFO.subtitle} • {EVENT_INFO.host}. {EVENT_INFO.date} at{" "}
-                {EVENT_INFO.venue} ({EVENT_INFO.address}).{" "}
-                {EVENT_INFO.description}
+                {EVENT_INFO.venue}, Bowie, MD.
               </DialogDescription>
             </DialogHeader>
 
@@ -391,7 +406,7 @@ export function TicketsLanding() {
           }
         }}
       >
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="w-[calc(100%-2rem)] sm:max-w-md">
           {selectedTier ? (
             <>
               <DialogHeader>
