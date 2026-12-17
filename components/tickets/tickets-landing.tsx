@@ -306,7 +306,14 @@ export function TicketsLanding() {
               </Button>
               <p className="text-center text-[11px] text-muted-foreground">
                 Powered by{" "}
-                <span className="font-semibold text-[#3A66E5]">universe</span>{" "}
+                <a
+                  href="https://www.universe.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-[#3A66E5] underline-offset-4 hover:underline"
+                >
+                  universe
+                </a>{" "}
                 <span className="text-border">|</span>{" "}
                 <span className="italic">a ticketmaster® company</span>
               </p>
