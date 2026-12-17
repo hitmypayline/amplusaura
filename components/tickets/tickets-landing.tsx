@@ -25,11 +25,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import { EVENT_INFO, TICKET_TIERS, type TicketTier } from "./tickets-data"
-
-type PreviewOption = "option-1" | "option-2" | "option-3"
 
 function formatPrice(price: number) {
   return `$${price.toFixed(2)}`
@@ -63,25 +60,17 @@ function UniverseInlineWidget() {
 
 export function TicketsLanding() {
   const [posterModalOpen, setPosterModalOpen] = useState(true)
-  const [activeOption, setActiveOption] = useState<PreviewOption>("option-1")
   const [selectedTier, setSelectedTier] = useState<TicketTier | null>(null)
   const [quantity, setQuantity] = useState(1)
-  const [previewConfirmed, setPreviewConfirmed] = useState(false)
 
   function handleOpenTicketModal(tier: TicketTier) {
     setSelectedTier(tier)
     setQuantity(1)
-    setPreviewConfirmed(false)
   }
 
   function handlePosterBuyClick() {
     setPosterModalOpen(false)
-    if (activeOption === "option-1") {
-      handleOpenTicketModal(TICKET_TIERS[0])
-      return
-    }
-    const el = document.getElementById("tickets-section")
-    el?.scrollIntoView({ behavior: "smooth" })
+    handleOpenTicketModal(TICKET_TIERS[0])
   }
 
   return (
@@ -199,95 +188,34 @@ export function TicketsLanding() {
               </div>
             </div>
 
-            <Separator />
-
-            <div className="rounded-lg border border-border bg-card/50 p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="text-sm font-medium">
-                    Preview Purchase Flow Options
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Switch between the 3 options below to compare how each looks and works.
-                  </p>
-                </div>
-              </div>
-
-              <Tabs
-                value={activeOption}
-                onValueChange={(val) => setActiveOption(val as PreviewOption)}
+            <div className="pt-2">
+              <Button
+                onClick={() => {
+                  const el = document.getElementById("tickets-section")
+                  el?.scrollIntoView({ behavior: "smooth" })
+                }}
               >
-                <TabsList className="grid w-full grid-cols-1 gap-1 !h-auto sm:grid-cols-3">
-                  <TabsTrigger value="option-1" className="w-full py-2 text-xs">
-                    Option 1: Universe Inline Widget
-                  </TabsTrigger>
-                  <TabsTrigger value="option-2" className="w-full py-2 text-xs">
-                    Option 2: Universe Embed Button
-                  </TabsTrigger>
-                  <TabsTrigger value="option-3" className="w-full py-2 text-xs">
-                    Option 3: Universe Trigger Link
-                  </TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="option-1" className="pt-3 space-y-3">
-                  <p className="text-xs text-muted-foreground">
-                    Renders the Universe.com inline ticket widget directly on the page.
-                  </p>
-                  <UniverseInlineWidget />
-                </TabsContent>
-
-                <TabsContent value="option-2" className="pt-3 space-y-3">
-                  <p className="text-xs text-muted-foreground">
-                    Uses the Universe.com embedded{" "}
-                    <span className="font-medium text-foreground">Get Tickets</span>{" "}
-                    button with <code className="text-foreground">embed2.js</code>.
-                  </p>
-                  <div>
-                    <a
-                      className="unii-listing-button unii-custom unii-medium Light"
-                      href={EVENT_INFO.universeEmbedUrl}
-                      style={{ backgroundColor: "#3A66E5" }}
-                    >
-                      Get Tickets
-                    </a>
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="option-3" className="pt-3 space-y-3">
-                  <p className="text-xs text-muted-foreground">
-                    Uses the Universe.com direct trigger URL (
-                    <code className="text-foreground">?unii-trigger-open=P5MGXT</code>)
-                    to launch ticket checkout.
-                  </p>
-                  <div>
-                    <a
-                      href={EVENT_INFO.universeTriggerUrl}
-                      className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                    >
-                      Buy Ticket
-                    </a>
-                  </div>
-                </TabsContent>
-              </Tabs>
+                Buy Tickets
+              </Button>
             </div>
           </div>
         </section>
 
         <section id="tickets-section" className="mt-12 space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
-            <div>
-              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                Tickets &amp; Sponsorships
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Select your pass, memorabilia, vendor booth, or sponsorship tier.
-              </p>
-            </div>
-            <Badge variant="outline">
-              {activeOption === "option-1" && "Option 1: Universe Inline Widget"}
-              {activeOption === "option-2" && "Option 2: Universe Embed"}
-              {activeOption === "option-3" && "Option 3: Universe Trigger"}
-            </Badge>
+          <div className="border-b border-border pb-4">
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+              Tickets &amp; Sponsorships
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Select your pass, memorabilia, vendor booth, or sponsorship tier.
+            </p>
+          </div>
+
+          <div
+            id="universe-widget"
+            className="rounded-lg border border-border bg-card/50 p-4"
+          >
+            <UniverseInlineWidget />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -320,33 +248,12 @@ export function TicketsLanding() {
                 </CardContent>
 
                 <CardFooter className="pt-2">
-                  {activeOption === "option-1" && (
-                    <Button
-                      className="w-full"
-                      onClick={() => handleOpenTicketModal(tier)}
-                    >
-                      Buy Ticket
-                    </Button>
-                  )}
-
-                  {activeOption === "option-2" && (
-                    <a
-                      className="unii-listing-button unii-custom unii-medium Light w-full"
-                      href={EVENT_INFO.universeEmbedUrl}
-                      style={{ backgroundColor: "#3A66E5" }}
-                    >
-                      Get Tickets
-                    </a>
-                  )}
-
-                  {activeOption === "option-3" && (
-                    <a
-                      href={EVENT_INFO.universeTriggerUrl}
-                      className="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                    >
-                      Buy Ticket
-                    </a>
-                  )}
+                  <Button
+                    className="w-full"
+                    onClick={() => handleOpenTicketModal(tier)}
+                  >
+                    Buy Ticket
+                  </Button>
                 </CardFooter>
               </Card>
             ))}
@@ -393,29 +300,16 @@ export function TicketsLanding() {
               </DialogDescription>
             </DialogHeader>
 
-            <DialogFooter className="sm:justify-stretch">
-              {activeOption === "option-2" ? (
-                <a
-                  className="unii-listing-button unii-custom unii-medium Light w-full"
-                  href={EVENT_INFO.universeEmbedUrl}
-                  style={{ backgroundColor: "#3A66E5" }}
-                  onClick={() => setPosterModalOpen(false)}
-                >
-                  Buy Ticket
-                </a>
-              ) : activeOption === "option-3" ? (
-                <a
-                  href={EVENT_INFO.universeTriggerUrl}
-                  className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                  onClick={() => setPosterModalOpen(false)}
-                >
-                  Buy Ticket
-                </a>
-              ) : (
-                <Button className="w-full" onClick={handlePosterBuyClick}>
-                  Buy Ticket
-                </Button>
-              )}
+            <DialogFooter className="flex-col gap-3 sm:flex-col sm:justify-stretch">
+              <Button className="w-full" onClick={handlePosterBuyClick}>
+                Buy Ticket
+              </Button>
+              <p className="text-center text-[11px] text-muted-foreground">
+                Powered by{" "}
+                <span className="font-semibold text-[#3A66E5]">universe</span>{" "}
+                <span className="text-border">|</span>{" "}
+                <span className="italic">a ticketmaster® company</span>
+              </p>
             </DialogFooter>
           </div>
         </DialogContent>
@@ -426,7 +320,6 @@ export function TicketsLanding() {
         onOpenChange={(open) => {
           if (!open) {
             setSelectedTier(null)
-            setPreviewConfirmed(false)
           }
         }}
       >
@@ -553,12 +446,6 @@ export function TicketsLanding() {
                   </div>
                 </div>
 
-                {previewConfirmed ? (
-                  <div className="rounded-md border border-border bg-muted/50 p-3 text-xs text-muted-foreground">
-                    Visual preview only: checkout is ready to be connected once you
-                    choose your preferred option.
-                  </div>
-                ) : null}
               </div>
 
               <DialogFooter className="gap-2 sm:justify-between">
@@ -571,9 +458,13 @@ export function TicketsLanding() {
                 </Button>
                 <Button
                   type="button"
-                  onClick={() => setPreviewConfirmed(true)}
+                  onClick={() => {
+                    setSelectedTier(null)
+                    const el = document.getElementById("universe-widget")
+                    el?.scrollIntoView({ behavior: "smooth" })
+                  }}
                 >
-                  {previewConfirmed ? "Summary Confirmed" : "Continue to Checkout"}
+                  Continue to Checkout
                 </Button>
               </DialogFooter>
             </>
