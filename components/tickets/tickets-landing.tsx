@@ -276,7 +276,7 @@ export function TicketsLanding() {
             <X className="size-4" />
           </Button>
 
-          <div className="flex flex-col items-center justify-between gap-1.5 px-3 pt-3.5 pb-3 sm:gap-1.5 sm:px-5 sm:pt-4 sm:pb-3">
+          <div className="flex flex-col items-center justify-between gap-1 px-3 pt-3 pb-2.5 sm:gap-1.5 sm:px-5 sm:pt-4 sm:pb-3">
             <DialogHeader className="w-full items-center space-y-1 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
               <DialogDescription className="sr-only">
@@ -316,10 +316,10 @@ export function TicketsLanding() {
               width={800}
               height={1000}
               priority
-              className="h-[43dvh] max-h-[430px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[36dvh] sm:max-h-[320px]"
+              className="h-[47dvh] max-h-[470px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[38dvh] sm:max-h-[340px]"
             />
 
-            <div className="w-full space-y-1.5 text-center">
+            <div className="w-full space-y-1 text-center">
               <Image
                 src="/logos/monstarrs-vs-league.png"
                 alt="The MonSTARRS vs The League"
@@ -349,7 +349,7 @@ export function TicketsLanding() {
               </div>
             </div>
 
-            <DialogFooter className="w-full flex-col gap-1.5 border-0 bg-transparent p-0 sm:flex-col sm:justify-stretch">
+            <DialogFooter className="-mt-0.5 w-full flex-col gap-1 border-0 bg-transparent p-0 sm:flex-col sm:justify-stretch">
               <button
                 type="button"
                 onClick={handlePosterBuyClick}
