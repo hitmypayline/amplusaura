@@ -264,7 +264,7 @@ export function TicketsLanding() {
       <Dialog open={posterModalOpen} onOpenChange={setPosterModalOpen}>
         <DialogContent
           showCloseButton={false}
-          className="w-[calc(100%-2rem)] max-h-[94dvh] overflow-hidden p-0 gap-0 border-purple-500/25 bg-[#07050c] bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.22)_0%,rgba(7,5,12,0.98)_75%)] sm:max-w-md"
+          className="!w-[calc(100%-8px)] !max-w-[calc(100%-8px)] max-h-[96dvh] overflow-hidden p-0 gap-0 border-purple-500/25 bg-[#07050c] bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.22)_0%,rgba(7,5,12,0.98)_75%)] sm:!max-w-lg sm:overflow-y-auto"
         >
           <Button
             type="button"
@@ -277,20 +277,20 @@ export function TicketsLanding() {
             <X className="size-4" />
           </Button>
 
-          <div className="flex flex-col items-center justify-between gap-2 px-4 pt-6 pb-3.5 sm:gap-2.5 sm:px-5 sm:pt-7 sm:pb-4">
+          <div className="flex flex-col items-center justify-between gap-2 px-3 pt-7 pb-3.5 sm:gap-1.5 sm:px-5 sm:pt-5 sm:pb-3">
             <DialogHeader className="w-full items-center space-y-1 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
               <DialogDescription className="sr-only">
                 {EVENT_INFO.subtitle} • {EVENT_INFO.date} at {EVENT_INFO.venue}, Bowie, MD.
               </DialogDescription>
 
-              <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-1.5">
+              <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2">
                 <Image
                   src="/logos/amplus-aura.png"
                   alt="Amplus Aura"
                   width={300}
                   height={75}
-                  className="h-6 w-full object-contain sm:h-8"
+                  className="h-auto w-full object-contain"
                 />
                 <span className="text-[11px] text-muted-foreground">×</span>
                 <Image
@@ -298,11 +298,9 @@ export function TicketsLanding() {
                   alt="Marcus Heir Jordan"
                   width={300}
                   height={82}
-                  className="h-7 w-full object-contain sm:h-9"
+                  className="h-auto w-full object-contain"
                 />
               </div>
-
-
 
               <div className="flex w-full items-center gap-2.5">
                 <span className="h-px flex-1 bg-border" />
@@ -313,7 +311,7 @@ export function TicketsLanding() {
               </div>
             </DialogHeader>
 
-            <div className="relative aspect-[4/5] h-[36dvh] max-h-[320px] w-auto overflow-hidden rounded-lg border border-purple-400/25 bg-muted sm:h-[40dvh] sm:max-h-[360px]">
+            <div className="relative aspect-[4/5] h-[39dvh] max-h-[380px] w-auto overflow-hidden rounded-lg border border-purple-400/25 bg-muted sm:h-[34dvh] sm:max-h-[300px]">
               <Image
                 src={EVENT_INFO.posterSrc}
                 alt={EVENT_INFO.title}
@@ -329,7 +327,7 @@ export function TicketsLanding() {
                 alt="The MonSTARRS vs The League"
                 width={500}
                 height={120}
-                className="mx-auto h-11 w-auto max-w-full object-contain sm:h-14"
+                className="mx-auto h-auto w-full object-contain sm:h-24 sm:w-auto"
               />
 
               <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] font-medium uppercase tracking-wide text-foreground sm:text-[11px]">
@@ -357,14 +355,14 @@ export function TicketsLanding() {
               <button
                 type="button"
                 onClick={handlePosterBuyClick}
-                className="mx-auto w-[88%] max-w-[300px] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="mx-auto w-[92%] max-w-[360px] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98] sm:max-w-[280px]"
               >
                 <Image
                   src="/logos/get-tickets.png"
                   alt="Get Tickets"
                   width={500}
                   height={110}
-                  className="h-11 w-full object-contain sm:h-12"
+                  className="h-auto w-full object-contain"
                 />
               </button>
               <p className="text-center text-[10px] text-muted-foreground sm:text-[11px]">
