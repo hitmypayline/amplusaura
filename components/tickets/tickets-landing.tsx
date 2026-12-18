@@ -342,8 +342,8 @@ export function TicketsLanding() {
 
               <div className="flex w-full items-center gap-2.5">
                 <span className="h-px flex-1 bg-border" />
-                <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                  Bowie, MD
+                <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  11901 Glendale Blvd, Bowie, MD
                 </span>
                 <span className="h-px flex-1 bg-border" />
               </div>
@@ -353,7 +353,7 @@ export function TicketsLanding() {
               <button
                 type="button"
                 onClick={handlePosterBuyClick}
-                className="mx-auto w-[86%] max-w-[320px] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98] sm:max-w-[280px]"
+                className="mx-auto w-[74%] max-w-[260px] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98] sm:max-w-[240px]"
               >
                 <Image
                   src="/logos/get-tickets.png"
