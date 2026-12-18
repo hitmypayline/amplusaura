@@ -276,7 +276,7 @@ export function TicketsLanding() {
             <X className="size-4" />
           </Button>
 
-          <div className="flex flex-col items-center justify-between gap-0.5 px-3 pt-2.5 pb-2.5 sm:gap-1.5 sm:px-5 sm:pt-4 sm:pb-3">
+          <div className="flex flex-col items-center justify-between gap-0.5 px-3 pt-1.5 pb-3 sm:gap-1.5 sm:px-5 sm:pt-4 sm:pb-3">
             <DialogHeader className="w-full items-center space-y-0.5 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
               <DialogDescription className="sr-only">
@@ -301,7 +301,7 @@ export function TicketsLanding() {
                 />
               </div>
 
-              <div className="flex w-full items-center gap-2.5">
+              <div className="-mt-1 flex w-full items-center gap-2.5 sm:mt-0">
                 <span className="h-px flex-1 bg-border" />
                 <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
                   Presents
@@ -316,7 +316,7 @@ export function TicketsLanding() {
               width={800}
               height={1000}
               priority
-              className="h-[49dvh] max-h-[490px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[38dvh] sm:max-h-[340px]"
+              className="h-[46dvh] max-h-[460px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[38dvh] sm:max-h-[340px]"
             />
 
             <div className="-mt-1 w-full space-y-0.5 text-center">
@@ -349,11 +349,11 @@ export function TicketsLanding() {
               </div>
             </div>
 
-            <DialogFooter className="-mt-0.5 w-full flex-col gap-1 border-0 bg-transparent p-0 sm:flex-col sm:justify-stretch">
+            <DialogFooter className="-mt-1 w-full flex-col gap-0.5 border-0 bg-transparent p-0 sm:mt-0 sm:flex-col sm:justify-stretch">
               <button
                 type="button"
                 onClick={handlePosterBuyClick}
-                className="mx-auto w-[92%] max-w-[360px] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98] sm:max-w-[280px]"
+                className="mx-auto w-[86%] max-w-[320px] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98] sm:max-w-[280px]"
               >
                 <Image
                   src="/logos/get-tickets.png"
