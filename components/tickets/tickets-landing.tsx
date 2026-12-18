@@ -276,8 +276,8 @@ export function TicketsLanding() {
             <X className="size-4" />
           </Button>
 
-          <div className="flex flex-col items-center justify-between gap-1 px-3 pt-3 pb-2.5 sm:gap-1.5 sm:px-5 sm:pt-4 sm:pb-3">
-            <DialogHeader className="w-full items-center space-y-1 text-center">
+          <div className="flex flex-col items-center justify-between gap-0.5 px-3 pt-2.5 pb-2.5 sm:gap-1.5 sm:px-5 sm:pt-4 sm:pb-3">
+            <DialogHeader className="w-full items-center space-y-0.5 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
               <DialogDescription className="sr-only">
                 {EVENT_INFO.subtitle} • {EVENT_INFO.date} at {EVENT_INFO.venue}, Bowie, MD.
@@ -316,16 +316,16 @@ export function TicketsLanding() {
               width={800}
               height={1000}
               priority
-              className="h-[47dvh] max-h-[470px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[38dvh] sm:max-h-[340px]"
+              className="h-[49dvh] max-h-[490px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[38dvh] sm:max-h-[340px]"
             />
 
-            <div className="w-full space-y-1 text-center">
+            <div className="-mt-1 w-full space-y-0.5 text-center">
               <Image
                 src="/logos/monstarrs-vs-league.png"
                 alt="The MonSTARRS vs The League"
                 width={500}
                 height={120}
-                className="mx-auto h-auto w-full object-contain sm:h-24 sm:w-auto"
+                className="mx-auto -my-1 h-auto w-full object-contain sm:my-0 sm:h-24 sm:w-auto"
               />
 
               <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] font-medium uppercase tracking-wide text-foreground sm:text-[11px]">
