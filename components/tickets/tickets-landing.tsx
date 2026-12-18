@@ -263,7 +263,7 @@ export function TicketsLanding() {
       <Dialog open={posterModalOpen} onOpenChange={setPosterModalOpen}>
         <DialogContent
           showCloseButton={false}
-          className="!w-[calc(100%-8px)] !max-w-[calc(100%-8px)] max-h-[96dvh] overflow-hidden p-0 gap-0 border-purple-500/25 bg-[#07050c] bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.22)_0%,rgba(7,5,12,0.98)_75%)] sm:!max-w-lg sm:overflow-y-auto"
+          className="!w-[calc(100%-8px)] !max-w-[calc(100%-8px)] max-h-[96dvh] overflow-hidden p-0 gap-0 border-purple-500/15 bg-[#07050c] bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.08)_0%,rgba(7,5,12,0.98)_75%)] sm:!max-w-lg sm:overflow-y-auto"
         >
           <Button
             type="button"
