@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
-import { CalendarDays, MapPin, Minus, Plus, Ticket, X } from "lucide-react"
+import { CalendarDays, Globe, MapPin, Minus, Plus, X } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -117,13 +117,34 @@ export function TicketsLanding() {
       `}</style>
 
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2">
-            <Ticket className="size-4 shrink-0 text-muted-foreground" />
-            <span className="truncate text-sm font-medium tracking-tight">
-              <span className="sm:hidden">Draft Day</span>
-              <span className="hidden sm:inline">{EVENT_INFO.title}</span>
-            </span>
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+            <a href="#top" className="shrink-0">
+              <Image
+                src="/logos/draft-day.png"
+                alt="Draft Day"
+                width={120}
+                height={36}
+                unoptimized
+                className="h-5 w-auto object-contain sm:h-6"
+              />
+            </a>
+            <a
+              href="#aura-global-tv"
+              className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground sm:inline-block"
+            >
+              Aura Global TV
+            </a>
+            <a href="#top" className="shrink-0">
+              <Image
+                src="/logos/amplus-aura.png"
+                alt="Amplus Aura"
+                width={140}
+                height={28}
+                unoptimized
+                className="h-4 w-auto object-contain brightness-125 sm:h-5"
+              />
+            </a>
           </div>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Button
@@ -133,7 +154,7 @@ export function TicketsLanding() {
               onClick={() => setPosterModalOpen(true)}
             >
               <span className="sm:hidden">Poster</span>
-              <span className="hidden sm:inline">View Event Poster</span>
+              <span className="hidden sm:inline">View Poster</span>
             </Button>
             <Link
               href="/home"
@@ -146,9 +167,40 @@ export function TicketsLanding() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-        <section className="grid gap-8 lg:grid-cols-[340px_1fr] lg:items-start">
-          <div className="overflow-hidden rounded-lg border border-border bg-card">
+      <main id="top" className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+        <section className="mx-auto flex max-w-lg flex-col items-center space-y-5 text-center">
+          <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted-foreground">
+            2nd Annual Celebrity Charity Game
+          </p>
+
+          <Image
+            src="/logos/draft-day.png"
+            alt="Draft Day"
+            width={1200}
+            height={360}
+            unoptimized
+            priority
+            className="h-auto w-full max-w-[340px] object-contain"
+          />
+
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted-foreground">
+              Hosted By
+            </p>
+            <Image
+              src="/logos/marcus-heir-jordan.png"
+              alt="Marcus Heir Jordan"
+              width={1600}
+              height={533}
+              unoptimized
+              className="mx-auto h-auto w-full max-w-[260px] object-contain brightness-125 contrast-110"
+            />
+            <p className="text-xl font-bold tracking-[0.25em] text-foreground">
+              XXIII
+            </p>
+          </div>
+
+          <div className="w-full max-w-[360px] overflow-hidden rounded-xl border border-purple-500/20 bg-card">
             <Image
               src={EVENT_INFO.posterSrc}
               alt={EVENT_INFO.title}
@@ -159,54 +211,85 @@ export function TicketsLanding() {
             />
           </div>
 
-          <div className="space-y-5">
-            <div className="space-y-2">
-              <Badge variant="secondary">{EVENT_INFO.subtitle}</Badge>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                {EVENT_INFO.title}
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                {EVENT_INFO.host} • {EVENT_INFO.matchup}
-              </p>
-            </div>
-
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {EVENT_INFO.description}
+          <div className="space-y-1">
+            <p className="text-lg font-bold uppercase tracking-[0.18em] text-foreground">
+              Unfinished
             </p>
+            <p className="text-xl font-bold uppercase tracking-[0.22em] text-purple-300">
+              Business
+            </p>
+          </div>
 
-            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <CalendarDays className="size-4 text-foreground/70" />
-                <span>{EVENT_INFO.date}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="size-4 text-foreground/70" />
-                <span>
-                  {EVENT_INFO.venue}, {EVENT_INFO.address}
-                </span>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <Button
-                onClick={() => {
-                  const el = document.getElementById("tickets-section")
-                  el?.scrollIntoView({ behavior: "smooth" })
-                }}
-              >
-                Buy Tickets
-              </Button>
+          <div className="w-full space-y-2">
+            <Image
+              src="/logos/monstarrs-vs-league.png"
+              alt="The MonSTARRS vs The League"
+              width={1400}
+              height={340}
+              unoptimized
+              className="mx-auto h-auto w-full max-w-[420px] object-contain"
+            />
+            <div className="grid grid-cols-2 gap-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              <span>Nasir Core</span>
+              <span>Rob Colon</span>
             </div>
           </div>
+
+          <Separator className="max-w-sm" />
+
+          <div className="space-y-1">
+            <p className="text-base font-bold uppercase tracking-wide text-white">
+              {EVENT_INFO.date}
+            </p>
+            <p className="text-sm font-medium text-foreground/90">
+              {EVENT_INFO.venue}
+            </p>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              {EVENT_INFO.address}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById("tickets-section")
+              el?.scrollIntoView({ behavior: "smooth" })
+            }}
+            className="mx-auto w-[80%] max-w-[280px] cursor-pointer pt-1 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <Image
+              src="/logos/get-tickets.png"
+              alt="Get Tickets"
+              width={500}
+              height={110}
+              unoptimized
+              className="h-auto w-full object-contain"
+            />
+          </button>
         </section>
 
-        <section id="tickets-section" className="mt-12 space-y-6">
-          <div className="border-b border-border pb-4">
-            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+        <section className="mx-auto mt-12 max-w-xl space-y-3 border-t border-border pt-10 text-center">
+          <h2 className="text-sm font-bold uppercase tracking-[0.22em] text-foreground">
+            The Showdown
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Marcus Jordan brings the Jordan touch to the DMV for a 5-on-5 showdown
+            between Nasir Core and Rob Colon, featuring celebrities and standout
+            basketball talent.
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Experience the action. Secure your seats, VIP courtside access,
+            meet-and-greet passes or sponsorship packages.
+          </p>
+        </section>
+
+        <section id="tickets-section" className="mt-12 space-y-6 border-t border-border pt-10">
+          <div className="space-y-1 text-center">
+            <h2 className="text-xl font-bold uppercase tracking-[0.16em] sm:text-2xl">
               Tickets &amp; Sponsorships
             </h2>
             <p className="text-sm text-muted-foreground">
-              Select your pass, memorabilia, vendor booth, or sponsorship tier.
+              Select your experience.
             </p>
           </div>
 
@@ -257,7 +340,90 @@ export function TicketsLanding() {
               </Card>
             ))}
           </div>
+
+          <div className="pt-4 text-center space-y-1">
+            <p className="text-xs text-muted-foreground">Powered by</p>
+            <a
+              href="https://www.universe.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block text-base font-bold uppercase tracking-[0.22em] text-foreground hover:underline"
+            >
+              UNIVERSE
+            </a>
+            <p className="text-xs text-muted-foreground">
+              A Ticketmaster company
+            </p>
+          </div>
         </section>
+
+        <footer
+          id="aura-global-tv"
+          className="mx-auto mt-12 max-w-xl space-y-4 border-t border-border pt-10 text-center"
+        >
+          <h2 className="text-base font-bold uppercase tracking-[0.2em] text-foreground">
+            Aura Global TV
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            A minority-owned television network covering sports, music, business
+            and entertainment. For the community. By the community. In the
+            community.
+          </p>
+
+          <div className="flex justify-center pt-1">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+              <Globe className="size-4 text-purple-300" />
+              <span>Amplus Aura Global</span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 pt-2 text-xs text-muted-foreground">
+            <a
+              href="https://www.universe.com/privacy"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-foreground hover:underline"
+            >
+              Privacy Policy
+            </a>
+            <span>•</span>
+            <a
+              href="https://www.universe.com/terms"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-foreground hover:underline"
+            >
+              Terms of Use
+            </a>
+            <span>•</span>
+            <a
+              href="https://www.universe.com/privacy"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-foreground hover:underline"
+            >
+              Do Not Sell or Share My Personal Information
+            </a>
+            <span>•</span>
+            <a
+              href="https://www.universe.com/cookies"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-foreground hover:underline"
+            >
+              Cookie Policy
+            </a>
+            <span>•</span>
+            <a
+              href="https://www.universe.com/cookies"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-foreground hover:underline"
+            >
+              Manage My Cookies
+            </a>
+          </div>
+        </footer>
       </main>
 
       <Dialog open={posterModalOpen} onOpenChange={setPosterModalOpen}>
