@@ -149,15 +149,14 @@ export function TicketsLanding() {
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <section className="grid gap-8 lg:grid-cols-[340px_1fr] lg:items-start">
           <div className="overflow-hidden rounded-lg border border-border bg-card">
-            <div className="relative aspect-[4/5] w-full">
-              <Image
-                src={EVENT_INFO.posterSrc}
-                alt={EVENT_INFO.title}
-                fill
-                priority
-                className="object-cover"
-              />
-            </div>
+            <Image
+              src={EVENT_INFO.posterSrc}
+              alt={EVENT_INFO.title}
+              width={800}
+              height={1000}
+              priority
+              className="h-auto w-full object-contain"
+            />
           </div>
 
           <div className="space-y-5">
@@ -311,15 +310,14 @@ export function TicketsLanding() {
               </div>
             </DialogHeader>
 
-            <div className="relative aspect-[4/5] h-[39dvh] max-h-[380px] w-auto overflow-hidden rounded-lg border border-purple-400/25 bg-muted sm:h-[34dvh] sm:max-h-[300px]">
-              <Image
-                src={EVENT_INFO.posterSrc}
-                alt={EVENT_INFO.title}
-                fill
-                priority
-                className="object-cover"
-              />
-            </div>
+            <Image
+              src={EVENT_INFO.posterSrc}
+              alt={EVENT_INFO.title}
+              width={800}
+              height={1000}
+              priority
+              className="h-[39dvh] max-h-[380px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[34dvh] sm:max-h-[300px]"
+            />
 
             <div className="w-full space-y-1.5 text-center">
               <Image
