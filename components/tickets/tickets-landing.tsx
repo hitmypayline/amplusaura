@@ -221,14 +221,14 @@ export function TicketsLanding() {
             />
           </div>
 
-          <div className="grid w-full grid-cols-3 gap-1.5 rounded-xl border border-purple-500/25 bg-black/50 p-1.5">
+          <div className="grid w-full grid-cols-[1.3fr_1fr_1fr] gap-1.5 rounded-xl border border-purple-500/25 bg-black/50 p-1.5">
             <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
               <Image
                 src="/players/nasir-core.jpg"
                 alt="Nasir Core"
                 fill
                 priority
-                className="object-cover object-top"
+                className="object-cover object-[50%_18%]"
               />
             </div>
             <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
@@ -269,7 +269,7 @@ export function TicketsLanding() {
               unoptimized
               className="mx-auto h-auto w-full max-w-[420px] object-contain"
             />
-            <div className="grid grid-cols-2 gap-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            <div className="grid grid-cols-2 gap-4 text-xs font-semibold uppercase tracking-[0.2em] text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
               <span>Nasir Core</span>
               <span>Rob Colon</span>
             </div>
@@ -313,9 +313,19 @@ export function TicketsLanding() {
             The Showdown
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Marcus Jordan brings the Jordan touch to the DMV for a 5-on-5 showdown
-            between Nasir Core and Rob Colon, featuring celebrities and standout
-            basketball talent.
+            Marcus Jordan brings the Jordan touch to the DMV for a{" "}
+            <span className="font-semibold text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
+              5-on-5 showdown
+            </span>{" "}
+            between{" "}
+            <span className="font-semibold text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
+              Nasir Core
+            </span>{" "}
+            and{" "}
+            <span className="font-semibold text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
+              Rob Colon
+            </span>
+            , featuring celebrities and standout basketball talent.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Experience the action. Secure your seats, VIP courtside access,
@@ -419,11 +429,11 @@ export function TicketsLanding() {
               href="https://www.universe.com"
               target="_blank"
               rel="noreferrer"
-              className="inline-block text-base font-bold uppercase tracking-[0.22em] text-foreground hover:underline"
+              className="inline-block text-base font-bold uppercase tracking-[0.22em] text-[#3A66E5] hover:underline"
             >
               UNIVERSE
             </a>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-[#3A66E5]">
               A Ticketmaster company
             </p>
           </div>
@@ -699,10 +709,10 @@ export function TicketsLanding() {
                       Language: English
                     </p>
                     <div className="pt-1">
-                      <p className="text-base font-bold tracking-tight">
+                      <p className="text-base font-bold tracking-tight text-[#3A66E5]">
                         universe
                       </p>
-                      <p className="text-[10px] italic text-muted-foreground">
+                      <p className="text-[10px] italic text-[#3A66E5]">
                         a ticketmaster company
                       </p>
                     </div>
