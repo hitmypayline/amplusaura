@@ -289,21 +289,21 @@ export function TicketsLanding() {
                   alt="Amplus Aura"
                   width={300}
                   height={75}
-                  className="h-auto w-full object-contain"
+                  className="h-auto w-full object-contain brightness-125 contrast-110"
                 />
-                <span className="text-[11px] text-muted-foreground">×</span>
+                <span className="text-[11px] text-white/70">×</span>
                 <Image
                   src="/logos/marcus-heir-jordan.png"
                   alt="Marcus Heir Jordan"
                   width={300}
                   height={82}
-                  className="h-auto w-full object-contain"
+                  className="h-auto w-full object-contain brightness-125 contrast-110"
                 />
               </div>
 
               <div className="-mt-1 flex w-full items-center gap-2.5 sm:mt-0">
                 <span className="h-px flex-1 bg-border" />
-                <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
+                <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-white/80">
                   Presents
                 </span>
                 <span className="h-px flex-1 bg-border" />
