@@ -331,7 +331,7 @@ export function TicketsLanding() {
               <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] font-medium uppercase tracking-wide text-foreground sm:text-[11px]">
                 <span className="inline-flex items-center gap-1">
                   <CalendarDays className="size-3 text-purple-400" />
-                  January 23rd, 2027
+                  January 23rd, 2027 • 5-9 PM
                 </span>
                 <span className="text-muted-foreground">|</span>
                 <span className="inline-flex items-center gap-1">

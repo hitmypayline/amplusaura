@@ -11,7 +11,7 @@ export const EVENT_INFO = {
   subtitle: "2nd Annual Celebrity Charity Game",
   host: "Hosted by Marcus Jordan",
   matchup: "The MonSTARRS vs The League • Nas Amplus vs Rob Blocco",
-  date: "January 23rd, 2027",
+  date: "January 23rd, 2027 • 5-9 PM",
   venue: "Glendale Community Center",
   address: "11901 Glendale Blvd, Bowie, MD",
   description:
