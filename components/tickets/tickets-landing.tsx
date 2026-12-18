@@ -287,16 +287,18 @@ export function TicketsLanding() {
                 <Image
                   src="/logos/amplus-aura.png"
                   alt="Amplus Aura"
-                  width={300}
-                  height={75}
+                  width={2000}
+                  height={396}
+                  unoptimized
                   className="h-auto w-full object-contain brightness-125 contrast-110"
                 />
                 <span className="text-[11px] text-white/70">×</span>
                 <Image
                   src="/logos/marcus-heir-jordan.png"
                   alt="Marcus Heir Jordan"
-                  width={300}
-                  height={82}
+                  width={1600}
+                  height={533}
+                  unoptimized
                   className="h-auto w-full object-contain brightness-125 contrast-110"
                 />
               </div>
