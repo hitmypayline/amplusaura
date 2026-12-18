@@ -276,7 +276,7 @@ export function TicketsLanding() {
             <X className="size-4" />
           </Button>
 
-          <div className="flex flex-col items-center justify-between gap-0.5 px-3 pt-1.5 pb-3 sm:gap-1.5 sm:px-5 sm:pt-4 sm:pb-3">
+          <div className="flex flex-col items-center justify-between gap-0.5 px-3 pt-1.5 pb-5 sm:gap-1.5 sm:px-5 sm:pt-4 sm:pb-4">
             <DialogHeader className="w-full items-center space-y-0.5 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
               <DialogDescription className="sr-only">
@@ -316,7 +316,7 @@ export function TicketsLanding() {
               width={800}
               height={1000}
               priority
-              className="h-[46dvh] max-h-[460px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[38dvh] sm:max-h-[340px]"
+              className="h-[44dvh] max-h-[440px] w-auto max-w-full rounded-lg border border-purple-400/25 object-contain sm:h-[38dvh] sm:max-h-[340px]"
             />
 
             <div className="-mt-1 w-full space-y-0.5 text-center">
