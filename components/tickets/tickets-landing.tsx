@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
-import { CalendarDays, MapPin, Minus, Plus, Ticket, X } from "lucide-react"
+import { ArrowRight, CalendarDays, MapPin, Minus, Plus, Ticket, X } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -277,21 +277,12 @@ export function TicketsLanding() {
             <X className="size-4" />
           </Button>
 
-          <div className="px-5 pt-5">
-            <div className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-md border border-border bg-muted">
-              <Image
-                src={EVENT_INFO.posterSrc}
-                alt={EVENT_INFO.title}
-                fill
-                priority
-                className="object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="p-5 space-y-4">
+          <div className="p-5 pt-9 space-y-3">
             <DialogHeader className="items-center space-y-2 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
+              <DialogDescription className="sr-only">
+                {EVENT_INFO.subtitle} • {EVENT_INFO.date} at {EVENT_INFO.venue}, Bowie, MD.
+              </DialogDescription>
 
               <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2">
                 <Image
@@ -311,18 +302,26 @@ export function TicketsLanding() {
                 />
               </div>
 
-              <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
-                Presents
-              </p>
+              <div className="flex w-full items-center gap-3 pt-0.5">
+                <span className="h-px flex-1 bg-border" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-muted-foreground">
+                  Presents
+                </span>
+                <span className="h-px flex-1 bg-border" />
+              </div>
+            </DialogHeader>
 
+            <div className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-lg border border-border/80 bg-muted">
               <Image
-                src="/logos/draft-day.png"
-                alt="Draft Day - 2nd Annual Celebrity Charity Game"
-                width={500}
-                height={150}
-                className="h-auto w-full object-contain"
+                src={EVENT_INFO.posterSrc}
+                alt={EVENT_INFO.title}
+                fill
+                priority
+                className="object-cover"
               />
+            </div>
 
+            <div className="space-y-2.5 text-center">
               <Image
                 src="/logos/monstarrs-vs-league.png"
                 alt="The MonSTARRS vs The League"
@@ -331,15 +330,34 @@ export function TicketsLanding() {
                 className="h-auto w-full object-contain"
               />
 
-              <DialogDescription className="pt-1 text-center text-xs leading-relaxed">
-                {EVENT_INFO.subtitle} • {EVENT_INFO.host}. {EVENT_INFO.date} at{" "}
-                {EVENT_INFO.venue}, Bowie, MD.
-              </DialogDescription>
-            </DialogHeader>
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium uppercase tracking-wide text-foreground">
+                <span className="inline-flex items-center gap-1">
+                  <CalendarDays className="size-3.5 text-purple-400" />
+                  January 23rd, 2027
+                </span>
+                <span className="text-muted-foreground">|</span>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="size-3.5 text-purple-400" />
+                  Glendale Community Center
+                </span>
+              </div>
 
-            <DialogFooter className="flex-col gap-3 sm:flex-col sm:justify-stretch">
-              <Button className="w-full" onClick={handlePosterBuyClick}>
-                Buy Ticket
+              <div className="flex w-full items-center gap-3">
+                <span className="h-px flex-1 bg-border" />
+                <span className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                  Bowie, MD
+                </span>
+                <span className="h-px flex-1 bg-border" />
+              </div>
+            </div>
+
+            <DialogFooter className="flex-col gap-3 pt-1 sm:flex-col sm:justify-stretch">
+              <Button
+                className="h-11 w-full rounded-full bg-purple-600 text-sm font-semibold uppercase tracking-wider text-white hover:bg-purple-500"
+                onClick={handlePosterBuyClick}
+              >
+                <span>Get Tickets</span>
+                <ArrowRight className="ml-1.5 size-4" />
               </Button>
               <p className="text-center text-[11px] text-muted-foreground">
                 Powered by{" "}
