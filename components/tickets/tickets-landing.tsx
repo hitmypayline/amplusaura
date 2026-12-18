@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
-import { ArrowRight, CalendarDays, MapPin, Minus, Plus, Ticket, X } from "lucide-react"
+import { CalendarDays, MapPin, Minus, Plus, Ticket, X } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -264,7 +264,7 @@ export function TicketsLanding() {
       <Dialog open={posterModalOpen} onOpenChange={setPosterModalOpen}>
         <DialogContent
           showCloseButton={false}
-          className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto p-0 gap-0 sm:max-w-md"
+          className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto p-0 gap-0 border-purple-500/25 bg-[#07050c] bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.22)_0%,rgba(7,5,12,0.98)_75%)] sm:max-w-md"
         >
           <Button
             type="button"
@@ -311,7 +311,7 @@ export function TicketsLanding() {
               </div>
             </DialogHeader>
 
-            <div className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-lg border border-border/80 bg-muted">
+            <div className="relative mx-auto aspect-[4/5] w-[86%] overflow-hidden rounded-xl border border-purple-400/25 bg-muted">
               <Image
                 src={EVENT_INFO.posterSrc}
                 alt={EVENT_INFO.title}
@@ -351,14 +351,20 @@ export function TicketsLanding() {
               </div>
             </div>
 
-            <DialogFooter className="flex-col gap-3 pt-1 sm:flex-col sm:justify-stretch">
-              <Button
-                className="h-11 w-full rounded-full bg-purple-600 text-sm font-semibold uppercase tracking-wider text-white hover:bg-purple-500"
+            <DialogFooter className="flex-col gap-3 border-0 bg-transparent p-0 pt-1 sm:flex-col sm:justify-stretch">
+              <button
+                type="button"
                 onClick={handlePosterBuyClick}
+                className="mx-auto w-[92%] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
-                <span>Get Tickets</span>
-                <ArrowRight className="ml-1.5 size-4" />
-              </Button>
+                <Image
+                  src="/logos/get-tickets.png"
+                  alt="Get Tickets"
+                  width={500}
+                  height={110}
+                  className="h-auto w-full object-contain"
+                />
+              </button>
               <p className="text-center text-[11px] text-muted-foreground">
                 Powered by{" "}
                 <a
