@@ -4,7 +4,16 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
-import { CalendarDays, Globe, MapPin, Minus, Plus, X } from "lucide-react"
+import {
+  CalendarDays,
+  ChevronDown,
+  ChevronRight,
+  Globe,
+  MapPin,
+  Minus,
+  Plus,
+  X,
+} from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -26,7 +35,13 @@ import {
 } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
 
-import { EVENT_INFO, TICKET_TIERS, type TicketTier } from "./tickets-data"
+import {
+  EVENT_INFO,
+  TICKET_CATEGORIES,
+  TICKET_TIERS,
+  type TicketCategoryId,
+  type TicketTier,
+} from "./tickets-data"
 
 function formatPrice(price: number) {
   return `$${price.toFixed(2)}`
@@ -62,6 +77,7 @@ export function TicketsLanding() {
   const [posterModalOpen, setPosterModalOpen] = useState(true)
   const [selectedTier, setSelectedTier] = useState<TicketTier | null>(null)
   const [quantity, setQuantity] = useState(1)
+  const [openCategory, setOpenCategory] = useState<TicketCategoryId | null>(null)
 
   function handleOpenTicketModal(tier: TicketTier) {
     setSelectedTier(tier)
@@ -121,12 +137,12 @@ export function TicketsLanding() {
           <div className="flex min-w-0 items-center gap-3 sm:gap-5">
             <a href="#top" className="shrink-0">
               <Image
-                src="/logos/draft-day.png"
+                src="/logos/draft-day-only.png"
                 alt="Draft Day"
                 width={120}
-                height={36}
+                height={32}
                 unoptimized
-                className="h-5 w-auto object-contain sm:h-6"
+                className="h-4 w-auto object-contain sm:h-5"
               />
             </a>
             <a
@@ -168,22 +184,22 @@ export function TicketsLanding() {
       </header>
 
       <main id="top" className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-        <section className="mx-auto flex max-w-lg flex-col items-center space-y-5 text-center">
+        <section className="mx-auto flex max-w-lg flex-col items-center space-y-4 text-center">
           <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted-foreground">
             2nd Annual Celebrity Charity Game
           </p>
 
           <Image
-            src="/logos/draft-day.png"
+            src="/logos/draft-day-only.png"
             alt="Draft Day"
             width={1200}
-            height={360}
+            height={280}
             unoptimized
             priority
             className="h-auto w-full max-w-[340px] object-contain"
           />
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted-foreground">
               Hosted By
             </p>
@@ -195,30 +211,54 @@ export function TicketsLanding() {
               unoptimized
               className="mx-auto h-auto w-full max-w-[260px] object-contain brightness-125 contrast-110"
             />
-            <p className="text-xl font-bold tracking-[0.25em] text-foreground">
-              XXIII
-            </p>
-          </div>
-
-          <div className="w-full max-w-[360px] overflow-hidden rounded-xl border border-purple-500/20 bg-card">
             <Image
-              src={EVENT_INFO.posterSrc}
-              alt={EVENT_INFO.title}
-              width={800}
-              height={1000}
-              priority
-              className="h-auto w-full object-contain"
+              src="/logos/xxiii.png"
+              alt="XXIII"
+              width={400}
+              height={110}
+              unoptimized
+              className="mx-auto h-7 w-auto object-contain sm:h-8"
             />
           </div>
 
-          <div className="space-y-1">
-            <p className="text-lg font-bold uppercase tracking-[0.18em] text-foreground">
-              Unfinished
-            </p>
-            <p className="text-xl font-bold uppercase tracking-[0.22em] text-purple-300">
-              Business
-            </p>
+          <div className="grid w-full grid-cols-3 gap-1.5 rounded-xl border border-purple-500/25 bg-black/50 p-1.5">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+              <Image
+                src="/players/nasir-core.jpg"
+                alt="Nasir Core"
+                fill
+                priority
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+              <Image
+                src="/players/marcus-jordan.jpg"
+                alt="Marcus Jordan"
+                fill
+                priority
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+              <Image
+                src="/players/rob-colon.jpg"
+                alt="Rob Colon"
+                fill
+                priority
+                className="object-cover object-top"
+              />
+            </div>
           </div>
+
+          <Image
+            src="/logos/unfinished-business.png"
+            alt="Unfinished Business"
+            width={600}
+            height={360}
+            unoptimized
+            className="mx-auto h-auto w-full max-w-[230px] object-contain"
+          />
 
           <div className="w-full space-y-2">
             <Image
@@ -283,7 +323,7 @@ export function TicketsLanding() {
           </p>
         </section>
 
-        <section id="tickets-section" className="mt-12 space-y-6 border-t border-border pt-10">
+        <section id="tickets-section" className="mx-auto mt-12 max-w-xl space-y-6 border-t border-border pt-10">
           <div className="space-y-1 text-center">
             <h2 className="text-xl font-bold uppercase tracking-[0.16em] sm:text-2xl">
               Tickets &amp; Sponsorships
@@ -293,52 +333,84 @@ export function TicketsLanding() {
             </p>
           </div>
 
+          <div className="space-y-2.5">
+            {TICKET_CATEGORIES.map((category) => {
+              const isOpen = openCategory === category.id
+              const categoryTiers = TICKET_TIERS.filter(
+                (t) => t.category === category.id
+              )
+
+              return (
+                <div key={category.id} className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenCategory(isOpen ? null : category.id)
+                    }
+                    className="flex w-full items-center justify-between rounded-lg border border-border bg-card/60 px-4 py-3.5 text-left text-sm font-medium text-foreground transition-colors hover:bg-card"
+                  >
+                    <span>{category.label}</span>
+                    {isOpen ? (
+                      <ChevronDown className="size-4 text-muted-foreground" />
+                    ) : (
+                      <ChevronRight className="size-4 text-muted-foreground" />
+                    )}
+                  </button>
+
+                  {isOpen ? (
+                    <div className="grid gap-3 pl-2 sm:grid-cols-2">
+                      {categoryTiers.map((tier) => (
+                        <Card
+                          key={tier.id}
+                          className="flex flex-col justify-between"
+                        >
+                          <CardHeader className="space-y-1.5 pb-2">
+                            <div className="flex items-start justify-between gap-2">
+                              <CardTitle className="text-sm leading-snug">
+                                {tier.name}
+                              </CardTitle>
+                              {tier.badge ? (
+                                <Badge variant="secondary" className="shrink-0">
+                                  {tier.badge}
+                                </Badge>
+                              ) : null}
+                            </div>
+                            {tier.price !== null ? (
+                              <div className="text-lg font-semibold tracking-tight">
+                                {formatPrice(tier.price)}
+                              </div>
+                            ) : null}
+                          </CardHeader>
+                          {tier.description ? (
+                            <CardContent className="pb-2">
+                              <CardDescription className="text-xs leading-relaxed">
+                                {tier.description}
+                              </CardDescription>
+                            </CardContent>
+                          ) : null}
+                          <CardFooter className="pt-2">
+                            <Button
+                              size="sm"
+                              className="w-full"
+                              onClick={() => handleOpenTicketModal(tier)}
+                            >
+                              Buy Ticket
+                            </Button>
+                          </CardFooter>
+                        </Card>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              )
+            })}
+          </div>
+
           <div
             id="universe-widget"
             className="rounded-lg border border-border bg-card/50 p-4"
           >
             <UniverseInlineWidget />
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {TICKET_TIERS.map((tier) => (
-              <Card key={tier.id} className="flex flex-col justify-between">
-                <CardHeader className="space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="text-base leading-snug">
-                      {tier.name}
-                    </CardTitle>
-                    {tier.badge ? (
-                      <Badge variant="secondary" className="shrink-0">
-                        {tier.badge}
-                      </Badge>
-                    ) : null}
-                  </div>
-                  {tier.price !== null ? (
-                    <div className="text-2xl font-semibold tracking-tight">
-                      {formatPrice(tier.price)}
-                    </div>
-                  ) : null}
-                </CardHeader>
-
-                <CardContent className="flex-1">
-                  {tier.description ? (
-                    <CardDescription className="text-sm leading-relaxed">
-                      {tier.description}
-                    </CardDescription>
-                  ) : null}
-                </CardContent>
-
-                <CardFooter className="pt-2">
-                  <Button
-                    className="w-full"
-                    onClick={() => handleOpenTicketModal(tier)}
-                  >
-                    Buy Ticket
-                  </Button>
-                </CardFooter>
-              </Card>
-            ))}
           </div>
 
           <div className="pt-4 text-center space-y-1">
