@@ -264,7 +264,7 @@ export function TicketsLanding() {
       <Dialog open={posterModalOpen} onOpenChange={setPosterModalOpen}>
         <DialogContent
           showCloseButton={false}
-          className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto p-0 gap-0 sm:max-w-sm"
+          className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto p-0 gap-0 sm:max-w-md"
         >
           <Button
             type="button"
@@ -293,21 +293,21 @@ export function TicketsLanding() {
             <DialogHeader className="items-center space-y-2 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
 
-              <div className="flex items-center justify-center gap-2.5">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <Image
                   src="/logos/amplus-aura.jpg"
                   alt="Amplus Aura"
-                  width={120}
-                  height={28}
-                  className="h-5 w-auto object-contain mix-blend-screen sm:h-6"
+                  width={160}
+                  height={40}
+                  className="h-8 w-auto max-w-[44%] object-contain mix-blend-screen sm:h-9"
                 />
                 <span className="text-xs text-muted-foreground">×</span>
                 <Image
                   src="/logos/marcus-heir-jordan.jpg"
                   alt="Marcus Heir Jordan"
-                  width={120}
-                  height={28}
-                  className="h-6 w-auto object-contain mix-blend-screen sm:h-7"
+                  width={160}
+                  height={44}
+                  className="h-9 w-auto max-w-[44%] object-contain mix-blend-screen sm:h-10"
                 />
               </div>
 
@@ -318,18 +318,23 @@ export function TicketsLanding() {
               <Image
                 src="/logos/draft-day.jpg"
                 alt="Draft Day - 2nd Annual Celebrity Charity Game"
-                width={240}
-                height={70}
-                className="h-14 w-auto object-contain mix-blend-screen"
+                width={320}
+                height={96}
+                className="h-20 w-auto max-w-full object-contain mix-blend-screen sm:h-24"
               />
 
               <Image
                 src="/logos/monstarrs-vs-league.png"
                 alt="The MonSTARRS vs The League"
-                width={240}
-                height={56}
-                className="h-11 w-auto object-contain"
+                width={300}
+                height={72}
+                className="h-14 w-auto max-w-full object-contain sm:h-16"
               />
+
+              <DialogDescription className="pt-1 text-center text-xs leading-relaxed">
+                {EVENT_INFO.subtitle} • {EVENT_INFO.host}. {EVENT_INFO.date} at{" "}
+                {EVENT_INFO.venue}, Bowie, MD.
+              </DialogDescription>
             </DialogHeader>
 
             <DialogFooter className="flex-col gap-3 sm:flex-col sm:justify-stretch">
