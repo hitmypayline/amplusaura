@@ -277,25 +277,7 @@ export function TicketsLanding() {
             <X className="size-4" />
           </Button>
 
-          <div className="flex items-center justify-center gap-3 px-10 pt-5">
-            <Image
-              src="/logos/amplus-aura.jpg"
-              alt="Amplus Aura"
-              width={110}
-              height={28}
-              className="h-6 w-auto rounded-sm object-contain"
-            />
-            <span className="text-xs text-muted-foreground">×</span>
-            <Image
-              src="/logos/marcus-heir-jordan.jpg"
-              alt="Marcus Heir Jordan"
-              width={110}
-              height={28}
-              className="h-6 w-auto rounded-sm object-contain"
-            />
-          </div>
-
-          <div className="px-5 pt-3">
+          <div className="px-5 pt-5">
             <div className="relative mx-auto aspect-[4/5] w-44 overflow-hidden rounded-md border border-border bg-muted sm:w-48">
               <Image
                 src={EVENT_INFO.posterSrc}
@@ -308,42 +290,47 @@ export function TicketsLanding() {
           </div>
 
           <div className="p-5 space-y-4">
-            <DialogHeader className="items-center space-y-1 text-center">
-              <p className="text-xs font-medium text-foreground">
-                Amplus Aura x Marcus Heir Jordan
-              </p>
+            <DialogHeader className="items-center space-y-2 text-center">
+              <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
+
+              <div className="flex items-center justify-center gap-2.5">
+                <Image
+                  src="/logos/amplus-aura.jpg"
+                  alt="Amplus Aura"
+                  width={120}
+                  height={28}
+                  className="h-5 w-auto object-contain mix-blend-screen sm:h-6"
+                />
+                <span className="text-xs text-muted-foreground">×</span>
+                <Image
+                  src="/logos/marcus-heir-jordan.jpg"
+                  alt="Marcus Heir Jordan"
+                  width={120}
+                  height={28}
+                  className="h-6 w-auto object-contain mix-blend-screen sm:h-7"
+                />
+              </div>
+
               <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
                 Presents
               </p>
-              <DialogTitle className="pt-0.5 text-xl font-bold tracking-wide">
-                DRAFT DAY
-              </DialogTitle>
-              <DialogDescription className="space-y-1 text-center text-xs leading-relaxed">
-                <span className="block">
-                  2nd Annual Charity Celebrity Basketball Game
-                </span>
-                <span className="block font-medium text-foreground">
-                  The MonSTARRS vs The League
-                </span>
-              </DialogDescription>
-            </DialogHeader>
 
-            <div className="flex items-center justify-center gap-3 pt-1">
               <Image
                 src="/logos/draft-day.jpg"
-                alt="Draft Day"
-                width={110}
-                height={32}
-                className="h-7 w-auto rounded-sm object-contain"
+                alt="Draft Day - 2nd Annual Celebrity Charity Game"
+                width={240}
+                height={70}
+                className="h-14 w-auto object-contain mix-blend-screen"
               />
+
               <Image
-                src="/logos/monstarrs-vs-league.jpg"
+                src="/logos/monstarrs-vs-league.png"
                 alt="The MonSTARRS vs The League"
-                width={120}
-                height={32}
-                className="h-7 w-auto rounded-sm bg-white/95 px-1.5 py-0.5 object-contain"
+                width={240}
+                height={56}
+                className="h-11 w-auto object-contain"
               />
-            </div>
+            </DialogHeader>
 
             <DialogFooter className="flex-col gap-3 sm:flex-col sm:justify-stretch">
               <Button className="w-full" onClick={handlePosterBuyClick}>
