@@ -293,21 +293,21 @@ export function TicketsLanding() {
             <DialogHeader className="items-center space-y-2 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
 
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2">
                 <Image
                   src="/logos/amplus-aura.jpg"
                   alt="Amplus Aura"
-                  width={160}
-                  height={40}
-                  className="h-8 w-auto max-w-[44%] object-contain mix-blend-screen sm:h-9"
+                  width={300}
+                  height={75}
+                  className="h-auto w-full object-contain mix-blend-screen"
                 />
                 <span className="text-xs text-muted-foreground">×</span>
                 <Image
                   src="/logos/marcus-heir-jordan.jpg"
                   alt="Marcus Heir Jordan"
-                  width={160}
-                  height={44}
-                  className="h-9 w-auto max-w-[44%] object-contain mix-blend-screen sm:h-10"
+                  width={300}
+                  height={82}
+                  className="h-auto w-full object-contain mix-blend-screen"
                 />
               </div>
 
@@ -318,17 +318,17 @@ export function TicketsLanding() {
               <Image
                 src="/logos/draft-day.jpg"
                 alt="Draft Day - 2nd Annual Celebrity Charity Game"
-                width={320}
-                height={96}
-                className="h-20 w-auto max-w-full object-contain mix-blend-screen sm:h-24"
+                width={500}
+                height={150}
+                className="h-auto w-full object-contain mix-blend-screen"
               />
 
               <Image
                 src="/logos/monstarrs-vs-league.png"
                 alt="The MonSTARRS vs The League"
-                width={300}
-                height={72}
-                className="h-14 w-auto max-w-full object-contain sm:h-16"
+                width={500}
+                height={120}
+                className="h-auto w-full object-contain"
               />
 
               <DialogDescription className="pt-1 text-center text-xs leading-relaxed">
