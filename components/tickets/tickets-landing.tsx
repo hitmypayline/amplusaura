@@ -278,7 +278,7 @@ export function TicketsLanding() {
           </Button>
 
           <div className="px-5 pt-5">
-            <div className="relative mx-auto aspect-[4/5] w-44 overflow-hidden rounded-md border border-border bg-muted sm:w-48">
+            <div className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-md border border-border bg-muted">
               <Image
                 src={EVENT_INFO.posterSrc}
                 alt={EVENT_INFO.title}
@@ -295,19 +295,19 @@ export function TicketsLanding() {
 
               <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2">
                 <Image
-                  src="/logos/amplus-aura.jpg"
+                  src="/logos/amplus-aura.png"
                   alt="Amplus Aura"
                   width={300}
                   height={75}
-                  className="h-auto w-full object-contain mix-blend-screen"
+                  className="h-auto w-full object-contain"
                 />
                 <span className="text-xs text-muted-foreground">×</span>
                 <Image
-                  src="/logos/marcus-heir-jordan.jpg"
+                  src="/logos/marcus-heir-jordan.png"
                   alt="Marcus Heir Jordan"
                   width={300}
                   height={82}
-                  className="h-auto w-full object-contain mix-blend-screen"
+                  className="h-auto w-full object-contain"
                 />
               </div>
 
@@ -316,11 +316,11 @@ export function TicketsLanding() {
               </p>
 
               <Image
-                src="/logos/draft-day.jpg"
+                src="/logos/draft-day.png"
                 alt="Draft Day - 2nd Annual Celebrity Charity Game"
                 width={500}
                 height={150}
-                className="h-auto w-full object-contain mix-blend-screen"
+                className="h-auto w-full object-contain"
               />
 
               <Image
