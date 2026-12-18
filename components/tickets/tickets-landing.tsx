@@ -328,14 +328,14 @@ export function TicketsLanding() {
                 className="mx-auto -my-1 h-auto w-full object-contain sm:my-0 sm:h-24 sm:w-auto"
               />
 
-              <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] font-medium uppercase tracking-wide text-foreground sm:text-[11px]">
+              <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] font-semibold uppercase tracking-wide text-white sm:text-[11px]">
                 <span className="inline-flex items-center gap-1">
-                  <CalendarDays className="size-3 text-purple-400" />
+                  <CalendarDays className="size-3 text-purple-300" />
                   January 23rd, 2027 • 5-9 PM
                 </span>
-                <span className="text-muted-foreground">|</span>
+                <span className="text-white/60">|</span>
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="size-3 text-purple-400" />
+                  <MapPin className="size-3 text-purple-300" />
                   Glendale Community Center
                 </span>
               </div>
