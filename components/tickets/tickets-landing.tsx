@@ -264,7 +264,7 @@ export function TicketsLanding() {
       <Dialog open={posterModalOpen} onOpenChange={setPosterModalOpen}>
         <DialogContent
           showCloseButton={false}
-          className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto p-0 gap-0 border-purple-500/25 bg-[#07050c] bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.22)_0%,rgba(7,5,12,0.98)_75%)] sm:max-w-md"
+          className="w-[calc(100%-2rem)] max-h-[94dvh] overflow-hidden p-0 gap-0 border-purple-500/25 bg-[#07050c] bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.22)_0%,rgba(7,5,12,0.98)_75%)] sm:max-w-md"
         >
           <Button
             type="button"
@@ -272,46 +272,46 @@ export function TicketsLanding() {
             size="icon-sm"
             aria-label="Close"
             onClick={() => setPosterModalOpen(false)}
-            className="absolute top-2.5 right-2.5 z-10 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background"
+            className="absolute top-2 right-2 z-10 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background"
           >
             <X className="size-4" />
           </Button>
 
-          <div className="p-5 pt-9 space-y-3">
-            <DialogHeader className="items-center space-y-2 text-center">
+          <div className="flex flex-col items-center justify-between gap-2 px-4 pt-6 pb-3.5 sm:gap-2.5 sm:px-5 sm:pt-7 sm:pb-4">
+            <DialogHeader className="w-full items-center space-y-1 text-center">
               <DialogTitle className="sr-only">{EVENT_INFO.title}</DialogTitle>
               <DialogDescription className="sr-only">
                 {EVENT_INFO.subtitle} • {EVENT_INFO.date} at {EVENT_INFO.venue}, Bowie, MD.
               </DialogDescription>
 
-              <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-1.5">
                 <Image
                   src="/logos/amplus-aura.png"
                   alt="Amplus Aura"
                   width={300}
                   height={75}
-                  className="h-auto w-full object-contain"
+                  className="h-6 w-full object-contain sm:h-8"
                 />
-                <span className="text-xs text-muted-foreground">×</span>
+                <span className="text-[11px] text-muted-foreground">×</span>
                 <Image
                   src="/logos/marcus-heir-jordan.png"
                   alt="Marcus Heir Jordan"
                   width={300}
                   height={82}
-                  className="h-auto w-full object-contain"
+                  className="h-7 w-full object-contain sm:h-9"
                 />
               </div>
 
-              <div className="flex w-full items-center gap-3 pt-0.5">
+              <div className="flex w-full items-center gap-2.5">
                 <span className="h-px flex-1 bg-border" />
-                <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-muted-foreground">
+                <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
                   Presents
                 </span>
                 <span className="h-px flex-1 bg-border" />
               </div>
             </DialogHeader>
 
-            <div className="relative mx-auto aspect-[4/5] w-[86%] overflow-hidden rounded-xl border border-purple-400/25 bg-muted">
+            <div className="relative aspect-[4/5] h-[36dvh] max-h-[320px] w-auto overflow-hidden rounded-lg border border-purple-400/25 bg-muted sm:h-[40dvh] sm:max-h-[360px]">
               <Image
                 src={EVENT_INFO.posterSrc}
                 alt={EVENT_INFO.title}
@@ -321,51 +321,51 @@ export function TicketsLanding() {
               />
             </div>
 
-            <div className="space-y-2.5 text-center">
+            <div className="w-full space-y-1.5 text-center">
               <Image
                 src="/logos/monstarrs-vs-league.png"
                 alt="The MonSTARRS vs The League"
                 width={500}
                 height={120}
-                className="h-auto w-full object-contain"
+                className="mx-auto h-11 w-auto max-w-full object-contain sm:h-14"
               />
 
-              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium uppercase tracking-wide text-foreground">
+              <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] font-medium uppercase tracking-wide text-foreground sm:text-[11px]">
                 <span className="inline-flex items-center gap-1">
-                  <CalendarDays className="size-3.5 text-purple-400" />
+                  <CalendarDays className="size-3 text-purple-400" />
                   January 23rd, 2027
                 </span>
                 <span className="text-muted-foreground">|</span>
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="size-3.5 text-purple-400" />
+                  <MapPin className="size-3 text-purple-400" />
                   Glendale Community Center
                 </span>
               </div>
 
-              <div className="flex w-full items-center gap-3">
+              <div className="flex w-full items-center gap-2.5">
                 <span className="h-px flex-1 bg-border" />
-                <span className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                   Bowie, MD
                 </span>
                 <span className="h-px flex-1 bg-border" />
               </div>
             </div>
 
-            <DialogFooter className="flex-col gap-3 border-0 bg-transparent p-0 pt-1 sm:flex-col sm:justify-stretch">
+            <DialogFooter className="w-full flex-col gap-1.5 border-0 bg-transparent p-0 sm:flex-col sm:justify-stretch">
               <button
                 type="button"
                 onClick={handlePosterBuyClick}
-                className="mx-auto w-[92%] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="mx-auto w-[88%] max-w-[300px] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Image
                   src="/logos/get-tickets.png"
                   alt="Get Tickets"
                   width={500}
                   height={110}
-                  className="h-auto w-full object-contain"
+                  className="h-11 w-full object-contain sm:h-12"
                 />
               </button>
-              <p className="text-center text-[11px] text-muted-foreground">
+              <p className="text-center text-[10px] text-muted-foreground sm:text-[11px]">
                 Powered by{" "}
                 <a
                   href="https://www.universe.com"
