@@ -302,6 +302,8 @@ export function TicketsLanding() {
                 />
               </div>
 
+
+
               <div className="flex w-full items-center gap-2.5">
                 <span className="h-px flex-1 bg-border" />
                 <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
