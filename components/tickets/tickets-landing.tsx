@@ -72,6 +72,16 @@ function UniverseInlineWidget() {
 export function TicketsLanding() {
   const [posterModalOpen, setPosterModalOpen] = useState(true)
   const [openCategory, setOpenCategory] = useState<TicketCategoryId | null>(null)
+  const universeTriggerRef = useRef<HTMLAnchorElement>(null)
+
+  function openUniverseCheckout(e?: React.MouseEvent) {
+    if (e) e.preventDefault()
+    if (universeTriggerRef.current) {
+      universeTriggerRef.current.click()
+      return
+    }
+    window.location.href = EVENT_INFO.universeEmbedUrl
+  }
 
   function handlePosterBuyClick() {
     setPosterModalOpen(false)
@@ -81,7 +91,16 @@ export function TicketsLanding() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Script src="https://www.universe.com/embed2.js" strategy="afterInteractive" />
+      <Script src="https://www.universe.com/embed2.js" data-state="" strategy="afterInteractive" />
+      <a
+        ref={universeTriggerRef}
+        href={EVENT_INFO.universeEmbedUrl}
+        className="unii-listing-button sr-only"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        Get Tickets
+      </a>
 
       <style>{`
         a.unii-listing-button {
@@ -385,12 +404,13 @@ export function TicketsLanding() {
                             </CardContent>
                           ) : null}
                           <CardFooter className="pt-2">
-                            <a
-                              href={EVENT_INFO.universeTriggerUrl}
-                              className="inline-flex h-8 w-full items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                            <button
+                              type="button"
+                              onClick={openUniverseCheckout}
+                              className="inline-flex h-8 w-full cursor-pointer items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                             >
                               Buy Ticket
-                            </a>
+                            </button>
                           </CardFooter>
                         </Card>
                       ))}
