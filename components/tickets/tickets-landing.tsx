@@ -410,17 +410,20 @@ export function TicketsLanding() {
 
           <div className="pt-4 text-center space-y-1">
             <p className="text-xs text-muted-foreground">Powered by</p>
-            <a
-              href="https://www.universe.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-block text-base font-bold uppercase tracking-[0.22em] text-[#3A66E5] hover:underline"
-            >
-              UNIVERSE
-            </a>
-            <p className="text-xs text-[#3A66E5]">
-              A Ticketmaster company
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <a
+                href="https://www.universe.com"
+                target="_blank"
+                rel="noreferrer"
+                className="font-sans text-xl font-extrabold lowercase tracking-tight text-[#3A66E5] underline-offset-4 hover:underline"
+              >
+                universe
+              </a>
+              <span className="text-border">|</span>
+              <span className="text-xs italic text-muted-foreground">
+                a <span className="font-bold italic text-[#3A66E5]">ticketmaster</span>® company
+              </span>
+            </div>
           </div>
         </section>
 
@@ -432,9 +435,9 @@ export function TicketsLanding() {
             Aura Global TV
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            A minority-owned television network covering sports, music, business
-            and entertainment. For the community. By the community. In the
-            community.
+            Aura Global TV is a minority-owned television network covering sports,
+            music, business and entertainment. For the community. By the
+            community. In the community.
           </p>
 
           <div className="flex justify-center pt-1">
@@ -608,12 +611,14 @@ export function TicketsLanding() {
                   href="https://www.universe.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="font-semibold text-[#3A66E5] underline-offset-4 hover:underline"
+                  className="font-extrabold lowercase tracking-tight text-[#3A66E5] underline-offset-4 hover:underline"
                 >
                   universe
                 </a>{" "}
                 <span className="text-border">|</span>{" "}
-                <span className="italic">a ticketmaster® company</span>
+                <span className="italic">
+                  a <span className="font-bold italic text-[#3A66E5]">ticketmaster</span>® company
+                </span>
               </p>
             </DialogFooter>
           </div>
