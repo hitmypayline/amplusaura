@@ -333,7 +333,8 @@ export function TicketsLanding() {
             <span className="font-semibold text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
               Rob Colon
             </span>
-            , featuring celebrities and standout basketball talent.
+            , featuring your favorite celebrities, top high schoolers, middle
+            schoolers, and college players across the country.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Experience the action. Secure your seats, VIP courtside access,
