@@ -8,7 +8,6 @@ import {
   CalendarDays,
   ChevronDown,
   ChevronRight,
-  Globe,
   MapPin,
   X,
 } from "lucide-react"
@@ -439,10 +438,14 @@ export function TicketsLanding() {
           </p>
 
           <div className="flex justify-center pt-1">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
-              <Globe className="size-4 text-purple-300" />
-              <span>Amplus Aura Global</span>
-            </div>
+            <Image
+              src="/logos/amplus-aura-global.jpg"
+              alt="Amplus Aura Global"
+              width={1254}
+              height={1254}
+              unoptimized
+              className="h-auto w-56 max-w-full object-contain mix-blend-screen sm:w-64"
+            />
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 pt-2 text-xs text-muted-foreground">
