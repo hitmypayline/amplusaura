@@ -211,11 +211,11 @@ export function TicketsLanding() {
           <div className="grid w-full grid-cols-3 gap-1.5 rounded-xl border border-purple-500/25 bg-black/50 p-1.5">
             <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
               <Image
-                src="/players/nasir-core.jpg"
+                src="/players/nasir-core-cropped.jpg"
                 alt="Nasir Core"
                 fill
                 priority
-                className="scale-[1.45] object-cover object-[48%_14%]"
+                className="object-cover object-top"
               />
             </div>
             <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
