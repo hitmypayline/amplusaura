@@ -10,8 +10,6 @@ import {
   ChevronRight,
   Globe,
   MapPin,
-  Minus,
-  Plus,
   X,
 } from "lucide-react"
 
@@ -40,7 +38,6 @@ import {
   TICKET_CATEGORIES,
   TICKET_TIERS,
   type TicketCategoryId,
-  type TicketTier,
 } from "./tickets-data"
 
 function formatPrice(price: number) {
@@ -75,18 +72,12 @@ function UniverseInlineWidget() {
 
 export function TicketsLanding() {
   const [posterModalOpen, setPosterModalOpen] = useState(true)
-  const [selectedTier, setSelectedTier] = useState<TicketTier | null>(null)
-  const [quantity, setQuantity] = useState(1)
   const [openCategory, setOpenCategory] = useState<TicketCategoryId | null>(null)
-
-  function handleOpenTicketModal(tier: TicketTier) {
-    setSelectedTier(tier)
-    setQuantity(1)
-  }
 
   function handlePosterBuyClick() {
     setPosterModalOpen(false)
-    handleOpenTicketModal(TICKET_TIERS[0])
+    const el = document.getElementById("tickets-section")
+    el?.scrollIntoView({ behavior: "smooth" })
   }
 
   return (
@@ -137,12 +128,12 @@ export function TicketsLanding() {
           <div className="flex min-w-0 items-center gap-3 sm:gap-5">
             <a href="#top" className="shrink-0">
               <Image
-                src="/logos/draft-day-only.png"
-                alt="Draft Day"
-                width={120}
-                height={32}
+                src="/logos/draft-day-main.png"
+                alt="Draft Day - 2nd Annual Celebrity Charity Game"
+                width={2000}
+                height={666}
                 unoptimized
-                className="h-4 w-auto object-contain sm:h-5"
+                className="h-5 w-auto object-contain sm:h-6"
               />
             </a>
             <a
@@ -185,18 +176,14 @@ export function TicketsLanding() {
 
       <main id="top" className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <section className="mx-auto flex max-w-lg flex-col items-center space-y-4 text-center">
-          <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted-foreground">
-            2nd Annual Celebrity Charity Game
-          </p>
-
           <Image
-            src="/logos/draft-day-only.png"
-            alt="Draft Day"
-            width={1200}
-            height={280}
+            src="/logos/draft-day-main.png"
+            alt="Draft Day - 2nd Annual Celebrity Charity Game"
+            width={2000}
+            height={666}
             unoptimized
             priority
-            className="h-auto w-full max-w-[340px] object-contain"
+            className="h-auto w-full max-w-[360px] object-contain"
           />
 
           <div className="space-y-2">
@@ -214,21 +201,21 @@ export function TicketsLanding() {
             <Image
               src="/logos/xxiii.png"
               alt="XXIII"
-              width={400}
-              height={110}
+              width={2000}
+              height={670}
               unoptimized
-              className="mx-auto h-7 w-auto object-contain sm:h-8"
+              className="mx-auto h-8 w-auto object-contain sm:h-9"
             />
           </div>
 
-          <div className="grid w-full grid-cols-[1.3fr_1fr_1fr] gap-1.5 rounded-xl border border-purple-500/25 bg-black/50 p-1.5">
+          <div className="grid w-full grid-cols-3 gap-1.5 rounded-xl border border-purple-500/25 bg-black/50 p-1.5">
             <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
               <Image
                 src="/players/nasir-core.jpg"
                 alt="Nasir Core"
                 fill
                 priority
-                className="object-cover object-[50%_18%]"
+                className="scale-[1.45] object-cover object-[48%_14%]"
               />
             </div>
             <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
@@ -399,13 +386,12 @@ export function TicketsLanding() {
                             </CardContent>
                           ) : null}
                           <CardFooter className="pt-2">
-                            <Button
-                              size="sm"
-                              className="w-full"
-                              onClick={() => handleOpenTicketModal(tier)}
+                            <a
+                              href={EVENT_INFO.universeTriggerUrl}
+                              className="inline-flex h-8 w-full items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                             >
                               Buy Ticket
-                            </Button>
+                            </a>
                           </CardFooter>
                         </Card>
                       ))}
@@ -628,163 +614,6 @@ export function TicketsLanding() {
               </p>
             </DialogFooter>
           </div>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog
-        open={selectedTier !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setSelectedTier(null)
-          }
-        }}
-      >
-        <DialogContent className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto sm:max-w-md">
-          {selectedTier ? (
-            <>
-              <DialogHeader>
-                <DialogTitle>{selectedTier.name}</DialogTitle>
-                <DialogDescription>
-                  {EVENT_INFO.title} • {EVENT_INFO.date}
-                </DialogDescription>
-              </DialogHeader>
-
-              <div className="space-y-4 py-2">
-                {selectedTier.description ? (
-                  <p className="text-sm text-muted-foreground">
-                    {selectedTier.description}
-                  </p>
-                ) : null}
-
-                <div className="rounded-md border border-border bg-muted/40 p-3 space-y-3">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">Ticket Price</span>
-                    <span className="font-medium">
-                      {selectedTier.price !== null
-                        ? formatPrice(selectedTier.price)
-                        : "Inquiry / Custom"}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">Quantity</span>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon-xs"
-                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      >
-                        <Minus className="size-3" />
-                      </Button>
-                      <span className="w-6 text-center font-medium">
-                        {quantity}
-                      </span>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon-xs"
-                        onClick={() => setQuantity((q) => q + 1)}
-                      >
-                        <Plus className="size-3" />
-                      </Button>
-                    </div>
-                  </div>
-
-                  <Separator />
-
-                  <div className="flex items-center justify-between text-sm font-semibold">
-                    <span>Estimated Total</span>
-                    <span>
-                      {selectedTier.price !== null
-                        ? formatPrice(selectedTier.price * quantity)
-                        : "Inquiry / Custom"}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="rounded-md border border-border/70 bg-muted/20 px-3 py-4 text-center space-y-3">
-                  <div className="space-y-1">
-                    <p className="text-[11px] text-muted-foreground">
-                      Language: English
-                    </p>
-                    <div className="pt-1">
-                      <p className="text-base font-bold tracking-tight text-[#3A66E5]">
-                        universe
-                      </p>
-                      <p className="text-[10px] italic text-[#3A66E5]">
-                        a ticketmaster company
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground">
-                    <a
-                      href="https://www.universe.com/privacy"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline underline-offset-4 hover:text-foreground"
-                    >
-                      Privacy Policy
-                    </a>
-                    <a
-                      href="https://www.universe.com/privacy"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline underline-offset-4 hover:text-foreground"
-                    >
-                      Do Not Sell Or Share My Personal Information
-                    </a>
-                    <a
-                      href="https://www.universe.com/terms"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline underline-offset-4 hover:text-foreground"
-                    >
-                      Terms of Use
-                    </a>
-                    <a
-                      href="https://www.universe.com/cookies"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline underline-offset-4 hover:text-foreground"
-                    >
-                      Cookie Policy
-                    </a>
-                    <a
-                      href="https://www.universe.com/cookies"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline underline-offset-4 hover:text-foreground"
-                    >
-                      Manage My Cookies
-                    </a>
-                  </div>
-                </div>
-
-              </div>
-
-              <DialogFooter className="gap-2 sm:justify-between">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setSelectedTier(null)}
-                >
-                  Close
-                </Button>
-                <Button
-                  type="button"
-                  onClick={() => {
-                    setSelectedTier(null)
-                    const el = document.getElementById("universe-widget")
-                    el?.scrollIntoView({ behavior: "smooth" })
-                  }}
-                >
-                  Continue to Checkout
-                </Button>
-              </DialogFooter>
-            </>
-          ) : null}
         </DialogContent>
       </Dialog>
     </div>
