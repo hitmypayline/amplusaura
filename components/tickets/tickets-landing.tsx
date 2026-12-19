@@ -725,12 +725,15 @@ export function TicketsLanding() {
                     <p className="text-[11px] text-muted-foreground">
                       Language: English
                     </p>
-                    <div className="pt-1">
+                    <div className="pt-1 space-y-0.5">
+                      <p className="text-[11px] text-muted-foreground">
+                        Powered by
+                      </p>
                       <p className="text-base font-bold tracking-tight text-[#3A66E5]">
                         universe
                       </p>
                       <p className="text-[10px] italic text-[#3A66E5]">
-                        a ticketmaster company
+                        a ticketmaster® company
                       </p>
                     </div>
                   </div>
