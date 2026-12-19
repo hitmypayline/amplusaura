@@ -183,8 +183,7 @@ export function TicketsLanding() {
               className="whitespace-nowrap"
               onClick={() => setPosterModalOpen(true)}
             >
-              <span className="sm:hidden">Poster</span>
-              <span className="hidden sm:inline">View Poster</span>
+              Get Tickets
             </Button>
             <Link
               href="/home"
