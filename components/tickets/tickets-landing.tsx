@@ -9,6 +9,8 @@ import {
   ChevronDown,
   ChevronRight,
   MapPin,
+  Minus,
+  Plus,
   X,
 } from "lucide-react"
 
@@ -37,6 +39,7 @@ import {
   TICKET_CATEGORIES,
   TICKET_TIERS,
   type TicketCategoryId,
+  type TicketTier,
 } from "./tickets-data"
 
 function formatPrice(price: number) {
@@ -71,6 +74,8 @@ function UniverseInlineWidget() {
 
 export function TicketsLanding() {
   const [posterModalOpen, setPosterModalOpen] = useState(true)
+  const [selectedTier, setSelectedTier] = useState<TicketTier | null>(null)
+  const [quantity, setQuantity] = useState(1)
   const [openCategory, setOpenCategory] = useState<TicketCategoryId | null>(null)
   const universeTriggerRef = useRef<HTMLAnchorElement>(null)
 
@@ -85,8 +90,8 @@ export function TicketsLanding() {
 
   function handlePosterBuyClick() {
     setPosterModalOpen(false)
-    const el = document.getElementById("tickets-section")
-    el?.scrollIntoView({ behavior: "smooth" })
+    setSelectedTier(TICKET_TIERS[0])
+    setQuantity(1)
   }
 
   return (
@@ -640,6 +645,161 @@ export function TicketsLanding() {
               </p>
             </DialogFooter>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={selectedTier !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedTier(null)
+          }
+        }}
+      >
+        <DialogContent className="w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto sm:max-w-md">
+          {selectedTier ? (
+            <>
+              <DialogHeader>
+                <DialogTitle>{selectedTier.name}</DialogTitle>
+                <DialogDescription>
+                  {EVENT_INFO.title} • {EVENT_INFO.date}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="space-y-4 py-2">
+                {selectedTier.description ? (
+                  <p className="text-sm text-muted-foreground">
+                    {selectedTier.description}
+                  </p>
+                ) : null}
+
+                <div className="rounded-md border border-border bg-muted/40 p-3 space-y-3">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground">Ticket Price</span>
+                    <span className="font-medium">
+                      {selectedTier.price !== null
+                        ? formatPrice(selectedTier.price)
+                        : "Inquiry / Custom"}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground">Quantity</span>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-xs"
+                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      >
+                        <Minus className="size-3" />
+                      </Button>
+                      <span className="w-6 text-center font-medium">
+                        {quantity}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-xs"
+                        onClick={() => setQuantity((q) => q + 1)}
+                      >
+                        <Plus className="size-3" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="flex items-center justify-between text-sm font-semibold">
+                    <span>Estimated Total</span>
+                    <span>
+                      {selectedTier.price !== null
+                        ? formatPrice(selectedTier.price * quantity)
+                        : "Inquiry / Custom"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-md border border-border/70 bg-muted/20 px-3 py-4 text-center space-y-3">
+                  <div className="space-y-1">
+                    <p className="text-[11px] text-muted-foreground">
+                      Language: English
+                    </p>
+                    <div className="pt-1">
+                      <p className="text-base font-bold tracking-tight text-[#3A66E5]">
+                        universe
+                      </p>
+                      <p className="text-[10px] italic text-[#3A66E5]">
+                        a ticketmaster company
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground">
+                    <a
+                      href="https://www.universe.com/privacy"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Privacy Policy
+                    </a>
+                    <a
+                      href="https://www.universe.com/privacy"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Do Not Sell Or Share My Personal Information
+                    </a>
+                    <a
+                      href="https://www.universe.com/terms"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Terms of Use
+                    </a>
+                    <a
+                      href="https://www.universe.com/cookies"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Cookie Policy
+                    </a>
+                    <a
+                      href="https://www.universe.com/cookies"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      Manage My Cookies
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <DialogFooter className="gap-2 sm:justify-between">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setSelectedTier(null)}
+                >
+                  Close
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => {
+                    setSelectedTier(null)
+                    openUniverseCheckout()
+                  }}
+                >
+                  Continue to Checkout
+                </Button>
+              </DialogFooter>
+            </>
+          ) : null}
         </DialogContent>
       </Dialog>
     </div>
