@@ -631,14 +631,12 @@ export function TicketsLanding() {
                   href="https://www.universe.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="font-extrabold lowercase tracking-tight text-[#3A66E5] underline-offset-4 hover:underline"
+                  className="font-semibold text-[#3A66E5] underline-offset-4 hover:underline"
                 >
                   universe
                 </a>{" "}
                 <span className="text-border">|</span>{" "}
-                <span className="italic">
-                  a <span className="font-bold italic text-[#3A66E5]">ticketmaster</span>® company
-                </span>
+                <span className="italic">a ticketmaster® company</span>
               </p>
             </DialogFooter>
           </div>
