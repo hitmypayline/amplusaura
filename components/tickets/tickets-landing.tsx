@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import Script from "next/script"
 import {
   CalendarDays,
@@ -165,7 +164,7 @@ export function TicketsLanding() {
             >
               Aura Global TV
             </a>
-            <a href="#top" className="shrink-0">
+            <a href="https://www.amplusaura.com" className="shrink-0">
               <Image
                 src="/logos/amplus-aura.png"
                 alt="Amplus Aura"
@@ -185,13 +184,13 @@ export function TicketsLanding() {
             >
               Get Tickets
             </Button>
-            <Link
-              href="/home"
+            <a
+              href="https://www.amplusaura.com"
               className="inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:px-3"
             >
               <span className="sm:hidden">Original</span>
               <span className="hidden sm:inline">Original Page</span>
-            </Link>
+            </a>
           </div>
         </div>
       </header>
