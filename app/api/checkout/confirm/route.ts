@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
 import { users, purchases } from "@/lib/db/schema"
 import { eq, and } from "drizzle-orm"
@@ -37,10 +37,13 @@ export async function POST(req: Request) {
 
     if (paymentIntentId) {
       try {
-        await stripe.paymentIntents.confirm(paymentIntentId, {
-          payment_method: "pm_card_visa",
-          return_url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}`,
-        })
+        const existingIntent = await stripe.paymentIntents.retrieve(paymentIntentId)
+        if (existingIntent.status !== "succeeded" && existingIntent.status !== "processing") {
+          await stripe.paymentIntents.confirm(paymentIntentId, {
+            payment_method: "pm_card_visa",
+            return_url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}`,
+          })
+        }
       } catch (stripeErr) {
         console.warn("Stripe confirm error:", stripeErr)
       }

@@ -1,7 +1,15 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
-import { Check, Loader2, Music, Film, Mail, Lock } from "lucide-react"
+import { loadStripe } from "@stripe/stripe-js"
+import {
+  Elements,
+  ExpressCheckoutElement,
+  useElements,
+  useStripe,
+} from "@stripe/react-stripe-js"
+import type { StripeExpressCheckoutElementConfirmEvent } from "@stripe/stripe-js"
+import { Loader2, Music, Film, Mail, Lock } from "lucide-react"
 import { FaApple, FaGoogle } from "react-icons/fa6"
 import {
   Dialog,
@@ -15,6 +23,9 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { MediaItem, SubscriptionTier } from "./types"
 
+const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || ""
+const stripePromise = publishableKey ? loadStripe(publishableKey) : null
+
 interface SubscriptionModalProps {
   isOpen: boolean
   onClose: () => void
@@ -25,6 +36,169 @@ interface SubscriptionModalProps {
     email: string,
     itemId?: string
   ) => void
+}
+
+interface ExpressPayButtonsProps {
+  effectiveEmail: string
+  password: string
+  isLoggedIn: boolean
+  item: MediaItem
+  isAudioItem: boolean
+  selectedVideoTier: "yearly" | "lifetime"
+  price: string
+  tierToSave: SubscriptionTier
+  isProcessing: boolean
+  setIsProcessing: (v: boolean) => void
+  setError: (msg: string | null) => void
+  onSuccess: (tier: SubscriptionTier, email: string, itemId?: string) => void
+  onClose: () => void
+  onFallbackReady: (hasWallet: boolean) => void
+}
+
+function ExpressPayButtons({
+  effectiveEmail,
+  password,
+  isLoggedIn,
+  item,
+  isAudioItem,
+  selectedVideoTier,
+  price,
+  tierToSave,
+  setIsProcessing,
+  setError,
+  onSuccess,
+  onClose,
+  onFallbackReady,
+}: ExpressPayButtonsProps) {
+  const stripe = useStripe()
+  const elements = useElements()
+
+  const handleConfirm = async (event: StripeExpressCheckoutElementConfirmEvent) => {
+    setError(null)
+
+    if (!stripe || !elements) {
+      event.paymentFailed({ reason: "fail", message: "Stripe is not ready." })
+      return
+    }
+
+    const emailToUse = effectiveEmail || event.billingDetails?.email?.trim() || ""
+
+    if (!isLoggedIn && !emailToUse) {
+      const msg = "Please enter your email to create or access your account."
+      setError(msg)
+      event.paymentFailed({ reason: "invalid_billing_address", message: msg })
+      return
+    }
+
+    if (!isLoggedIn && !password.trim()) {
+      const msg = "Please set a password for your account."
+      setError(msg)
+      event.paymentFailed({ reason: "fail", message: msg })
+      return
+    }
+
+    setIsProcessing(true)
+
+    try {
+      const { error: submitError } = await elements.submit()
+      if (submitError) {
+        throw new Error(submitError.message || "Could not validate payment.")
+      }
+
+      const intentRes = await fetch("/api/checkout/create-intent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: emailToUse,
+          password: password.trim() || undefined,
+          itemId: item.id,
+          tier: isAudioItem ? "song_onetime" : `video_${selectedVideoTier}`,
+          price,
+        }),
+      })
+
+      const intentData = await intentRes.json()
+
+      if (!intentRes.ok || !intentData.clientSecret) {
+        throw new Error(intentData.error || "Failed to initialize payment")
+      }
+
+      const { error: confirmError, paymentIntent } = await stripe.confirmPayment({
+        elements,
+        clientSecret: intentData.clientSecret,
+        confirmParams: {
+          return_url: window.location.origin,
+        },
+        redirect: "if_required",
+      })
+
+      if (confirmError) {
+        throw new Error(confirmError.message || "Payment was declined.")
+      }
+
+      const confirmRes = await fetch("/api/checkout/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paymentIntentId: paymentIntent?.id || intentData.clientSecret.split("_secret")[0],
+          itemId: item.id,
+          tier: isAudioItem ? "song_onetime" : `video_${selectedVideoTier}`,
+          email: emailToUse,
+          password: password.trim() || undefined,
+          price,
+        }),
+      })
+
+      const confirmData = await confirmRes.json()
+
+      if (!confirmRes.ok) {
+        throw new Error(confirmData.error || "Failed to confirm purchase")
+      }
+
+      onSuccess(tierToSave, emailToUse, item.id)
+      onClose()
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Payment could not be completed."
+      setError(message)
+      event.paymentFailed({ reason: "fail", message })
+    } finally {
+      setIsProcessing(false)
+    }
+  }
+
+  return (
+    <ExpressCheckoutElement
+      options={{
+        paymentMethods: {
+          applePay: "always",
+          googlePay: "always",
+          link: "never",
+          paypal: "never",
+          amazonPay: "never",
+        },
+        buttonType: {
+          applePay: "buy",
+          googlePay: "buy",
+        },
+        buttonTheme: {
+          applePay: "white-outline",
+          googlePay: "black",
+        },
+        layout: {
+          maxColumns: 1,
+          maxRows: 2,
+          overflow: "never",
+        },
+      }}
+      onReady={({ availablePaymentMethods }) => {
+        const hasWallet = Boolean(
+          availablePaymentMethods?.applePay || availablePaymentMethods?.googlePay
+        )
+        onFallbackReady(hasWallet)
+      }}
+      onConfirm={handleConfirm}
+    />
+  )
 }
 
 export function SubscriptionModal({
@@ -40,15 +214,24 @@ export function SubscriptionModal({
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
+  const [hasExpressWallet, setHasExpressWallet] = useState(false)
 
   if (!item) return null
 
   const isAudioItem = item.type === "song"
   const isLoggedIn = !!currentEmail
-
   const effectiveEmail = isLoggedIn ? currentEmail : email.trim()
 
-  const handlePayment = async (method: string) => {
+  const price = isAudioItem
+    ? item.price.toFixed(2)
+    : selectedVideoTier === "yearly"
+    ? "29.00"
+    : "79.00"
+
+  const amountInCents = Math.round(Number(price) * 100)
+  const tierToSave: SubscriptionTier = isAudioItem ? "yearly" : selectedVideoTier
+
+  const handleFallbackPayment = async (method: string) => {
     setError(null)
 
     if (!isLoggedIn && !email.trim()) {
@@ -60,14 +243,6 @@ export function SubscriptionModal({
       setError("Please set a password for your account.")
       return
     }
-
-    const price = isAudioItem
-      ? item.price.toFixed(2)
-      : selectedVideoTier === "yearly"
-      ? "29.00"
-      : "79.00"
-
-    const tierToSave: SubscriptionTier = isAudioItem ? "yearly" : selectedVideoTier
 
     setActivePaymentMethod(method)
     setIsProcessing(true)
@@ -112,8 +287,8 @@ export function SubscriptionModal({
 
       onSuccessfulSubscription(tierToSave, effectiveEmail, item.id)
       onClose()
-    } catch (err: any) {
-      setError(err?.message || "Payment could not be completed.")
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Payment could not be completed.")
     } finally {
       setIsProcessing(false)
       setActivePaymentMethod(null)
@@ -172,7 +347,7 @@ export function SubscriptionModal({
             </div>
             <div className="text-right shrink-0">
               <span className="text-base font-bold text-white">
-                ${isAudioItem ? item.price.toFixed(2) : selectedVideoTier === "yearly" ? "29.00" : "79.00"}
+                ${price}
               </span>
               <span className="text-[10px] text-white/60 ml-1">
                 {isAudioItem ? "one-time" : selectedVideoTier === "yearly" ? "/ yr" : "one-time"}
@@ -298,47 +473,81 @@ export function SubscriptionModal({
         </div>
 
         <div className="space-y-2 pt-2 border-t border-white/15">
-          <Button
-            type="button"
-            variant="default"
-            size="lg"
-            disabled={isProcessing}
-            onClick={() => handlePayment("apple")}
-            className="w-full h-10 bg-transparent hover:bg-white/10 border border-white/30 hover:border-white/50 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 rounded-lg cursor-pointer transition-all shadow-xs"
-          >
-            {isProcessing && activePaymentMethod === "apple" ? (
-              <>
-                <Loader2 className="size-4 animate-spin shrink-0" />
-                <span>Processing...</span>
-              </>
-            ) : (
-              <>
-                <FaApple className="size-4 shrink-0" />
-                <span className="truncate">{appleButtonLabel}</span>
-              </>
-            )}
-          </Button>
+          {stripePromise && (
+            <Elements
+              key={`${item.id}-${amountInCents}`}
+              stripe={stripePromise}
+              options={{
+                mode: "payment",
+                amount: amountInCents,
+                currency: "usd",
+                appearance: { theme: "night" },
+              }}
+            >
+              <ExpressPayButtons
+                effectiveEmail={effectiveEmail}
+                password={password}
+                isLoggedIn={isLoggedIn}
+                item={item}
+                isAudioItem={isAudioItem}
+                selectedVideoTier={selectedVideoTier}
+                price={price}
+                tierToSave={tierToSave}
+                isProcessing={isProcessing}
+                setIsProcessing={setIsProcessing}
+                setError={setError}
+                onSuccess={onSuccessfulSubscription}
+                onClose={onClose}
+                onFallbackReady={setHasExpressWallet}
+              />
+            </Elements>
+          )}
 
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            disabled={isProcessing}
-            onClick={() => handlePayment("google")}
-            className="w-full h-10 bg-transparent hover:bg-white/10 border border-white/30 hover:border-white/50 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 rounded-lg cursor-pointer transition-all shadow-xs"
-          >
-            {isProcessing && activePaymentMethod === "google" ? (
-              <>
-                <Loader2 className="size-4 animate-spin shrink-0" />
-                <span>Processing...</span>
-              </>
-            ) : (
-              <>
-                <FaGoogle className="size-4 shrink-0" />
-                <span className="truncate">{googleButtonLabel}</span>
-              </>
-            )}
-          </Button>
+          {!hasExpressWallet && (
+            <>
+              <Button
+                type="button"
+                variant="default"
+                size="lg"
+                disabled={isProcessing}
+                onClick={() => handleFallbackPayment("apple")}
+                className="w-full h-10 bg-transparent hover:bg-white/10 border border-white/30 hover:border-white/50 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 rounded-lg cursor-pointer transition-all shadow-xs"
+              >
+                {isProcessing && activePaymentMethod === "apple" ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin shrink-0" />
+                    <span>Processing...</span>
+                  </>
+                ) : (
+                  <>
+                    <FaApple className="size-4 shrink-0" />
+                    <span className="truncate">{appleButtonLabel}</span>
+                  </>
+                )}
+              </Button>
+
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                disabled={isProcessing}
+                onClick={() => handleFallbackPayment("google")}
+                className="w-full h-10 bg-transparent hover:bg-white/10 border border-white/30 hover:border-white/50 text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 rounded-lg cursor-pointer transition-all shadow-xs"
+              >
+                {isProcessing && activePaymentMethod === "google" ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin shrink-0" />
+                    <span>Processing...</span>
+                  </>
+                ) : (
+                  <>
+                    <FaGoogle className="size-4 shrink-0" />
+                    <span className="truncate">{googleButtonLabel}</span>
+                  </>
+                )}
+              </Button>
+            </>
+          )}
         </div>
 
         <p className="text-[11px] text-white/50 text-center pt-1">
