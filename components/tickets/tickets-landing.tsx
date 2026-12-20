@@ -455,6 +455,35 @@ export function TicketsLanding() {
           id="aura-global-tv"
           className="mx-auto mt-12 max-w-xl space-y-4 border-t border-border pt-10 text-center"
         >
+          <div className="mx-auto flex max-w-sm flex-col items-center gap-2 pb-2 sm:max-w-md">
+            <Image
+              src="/logos/aura-global-tv.jpg"
+              alt="Aura Global TV"
+              width={1254}
+              height={1254}
+              unoptimized
+              className="h-auto w-36 object-contain mix-blend-screen sm:w-44"
+            />
+            <div className="grid w-full grid-cols-2 items-center justify-items-center gap-4 -mt-3">
+              <Image
+                src="/logos/aura-global-music.jpg"
+                alt="Aura Global Music"
+                width={1254}
+                height={1254}
+                unoptimized
+                className="h-auto w-36 object-contain mix-blend-screen sm:w-44"
+              />
+              <Image
+                src="/logos/aura-global-sports.jpg"
+                alt="Aura Global Sports"
+                width={1254}
+                height={1254}
+                unoptimized
+                className="h-auto w-36 object-contain mix-blend-screen sm:w-44"
+              />
+            </div>
+          </div>
+
           <h2 className="text-base font-bold uppercase tracking-[0.2em] text-foreground">
             Aura Global TV
           </h2>
