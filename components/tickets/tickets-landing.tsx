@@ -89,8 +89,7 @@ export function TicketsLanding() {
 
   function handlePosterBuyClick() {
     setPosterModalOpen(false)
-    setSelectedTier(TICKET_TIERS[0])
-    setQuantity(1)
+    openUniverseCheckout()
   }
 
   return (
