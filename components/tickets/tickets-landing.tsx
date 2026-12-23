@@ -45,7 +45,7 @@ function formatPrice(price: number) {
   return `$${price.toFixed(2)}`
 }
 
-function UniverseInlineWidget() {
+function UniverseInlineWidget({ refCode }: { refCode: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -58,25 +58,29 @@ function UniverseInlineWidget() {
     script.setAttribute("data-widget-type", "universe-ticket")
     script.setAttribute("data-target-type", "time-slots")
     script.setAttribute("data-target-id", "P5MGXT")
-    script.setAttribute(
-      "data-state",
-      "buttonColor=%233A66E5&buttonText=Get%20Tickets"
-    )
+    const stateValue = refCode
+      ? `buttonColor=%233A66E5&buttonText=Get%20Tickets&ref=${encodeURIComponent(refCode)}`
+      : "buttonColor=%233A66E5&buttonText=Get%20Tickets"
+    script.setAttribute("data-state", stateValue)
     container.appendChild(script)
     return () => {
       container.innerHTML = ""
     }
-  }, [])
+  }, [refCode])
 
   return <div ref={containerRef} className="min-h-[120px] w-full" />
 }
 
-export function TicketsLanding() {
+export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
   const [posterModalOpen, setPosterModalOpen] = useState(true)
   const [selectedTier, setSelectedTier] = useState<TicketTier | null>(null)
   const [quantity, setQuantity] = useState(1)
   const [openCategory, setOpenCategory] = useState<TicketCategoryId | null>(null)
   const universeTriggerRef = useRef<HTMLAnchorElement>(null)
+
+  const checkoutUrl = refCode
+    ? `${EVENT_INFO.universeEmbedUrl}&ref=${encodeURIComponent(refCode)}`
+    : EVENT_INFO.universeEmbedUrl
 
   function openUniverseCheckout(e?: React.MouseEvent) {
     if (e) e.preventDefault()
@@ -84,7 +88,7 @@ export function TicketsLanding() {
       universeTriggerRef.current.click()
       return
     }
-    window.location.href = EVENT_INFO.universeEmbedUrl
+    window.location.href = checkoutUrl
   }
 
   function handlePosterBuyClick() {
@@ -97,7 +101,7 @@ export function TicketsLanding() {
       <Script src="https://www.universe.com/embed2.js" data-state="" strategy="afterInteractive" />
       <a
         ref={universeTriggerRef}
-        href={EVENT_INFO.universeEmbedUrl}
+        href={checkoutUrl}
         className="unii-listing-button sr-only"
         tabIndex={-1}
         aria-hidden="true"
@@ -428,7 +432,7 @@ export function TicketsLanding() {
             id="universe-widget"
             className="rounded-lg border border-border bg-card/50 p-4"
           >
-            <UniverseInlineWidget />
+            <UniverseInlineWidget refCode={refCode} />
           </div>
 
           <div className="pt-4 text-center space-y-1">

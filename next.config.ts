@@ -1,8 +1,5 @@
 import type { NextConfig } from "next"
 
-const UNIVERSE_EVENT_URL =
-  "https://www.universe.com/events/unfinished-business-draft-day-celebrity-basketball-game-tickets-P5MGXT"
-
 const AFFILIATE_CODES = [
   "blocco",
   "khadijah",
@@ -19,7 +16,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return AFFILIATE_CODES.map((code) => ({
       source: `/${code}`,
-      destination: `${UNIVERSE_EVENT_URL}?ref=${code}`,
+      destination: `/?ref=${code}`,
       permanent: false,
     }))
   },
