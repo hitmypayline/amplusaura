@@ -297,14 +297,9 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
               unoptimized
               className="mx-auto h-auto w-full max-w-[420px] object-contain"
             />
-            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)] sm:text-xs">
+            <div className="grid grid-cols-2 gap-4 text-xs font-semibold uppercase tracking-[0.2em] text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
               <span>Nasir Core</span>
-              <span className="text-purple-400">|</span>
-              <span>Lance</span>
-              <span className="text-purple-400">|</span>
-              <span>Marcus</span>
-              <span className="text-purple-400">|</span>
-              <span>Rob Colon</span>
+              <span>Lance Stephenson</span>
             </div>
           </div>
 
