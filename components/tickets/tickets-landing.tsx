@@ -232,56 +232,59 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
             />
           </div>
 
-          <div className="grid w-full grid-cols-3 gap-1.5 rounded-xl border border-purple-500/25 bg-black/50 p-1.5">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
-              <Image
-                src="/players/nasir-core-cropped.jpg"
-                alt="Nasir Core"
-                fill
-                priority
-                className="object-cover object-top"
-              />
+          <div className="relative flex w-full flex-col items-center">
+            <div className="relative z-0 grid w-full grid-cols-3 gap-1.5 rounded-xl border border-purple-400/35 bg-black/60 p-1.5 shadow-[0_0_24px_rgba(168,85,247,0.18)]">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+                <Image
+                  src="/players/nasir-core-cropped.jpg"
+                  alt="Nasir Core"
+                  fill
+                  priority
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+                <Image
+                  src="/players/marcus-jordan.jpg"
+                  alt="Marcus Jordan"
+                  fill
+                  priority
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+                <Image
+                  src="/players/rob-colon.jpg"
+                  alt="Rob Colon"
+                  fill
+                  priority
+                  className="object-cover object-top"
+                />
+              </div>
             </div>
-            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
-              <Image
-                src="/players/marcus-jordan.jpg"
-                alt="Marcus Jordan"
-                fill
-                priority
-                className="object-cover object-top"
-              />
-            </div>
-            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
-              <Image
-                src="/players/rob-colon.jpg"
-                alt="Rob Colon"
-                fill
-                priority
-                className="object-cover object-top"
-              />
-            </div>
-          </div>
 
-          <div className="w-full max-w-[300px] pt-1">
+            <div className="relative z-10 -mt-10 w-[195px] sm:-mt-12 sm:w-[220px]">
+              <div className="pointer-events-none absolute inset-x-0 top-6 bottom-6 rounded-full bg-purple-600/25 blur-2xl" />
+              <Image
+                src="/players/lance-stephenson-clean.png"
+                alt="Lance Stephenson"
+                width={1206}
+                height={992}
+                unoptimized
+                priority
+                className="relative mx-auto h-auto w-full object-contain"
+              />
+            </div>
+
             <Image
-              src="/players/lance-stephenson-clean.png"
-              alt="Lance Stephenson"
-              width={1206}
-              height={992}
+              src="/logos/unfinished-business.png"
+              alt="Unfinished Business"
+              width={600}
+              height={360}
               unoptimized
-              priority
-              className="mx-auto h-auto w-full object-contain drop-shadow-[0_0_24px_rgba(251,191,36,0.22)]"
+              className="relative z-20 mx-auto -mt-12 h-auto w-full max-w-[235px] object-contain sm:-mt-14 sm:max-w-[255px]"
             />
           </div>
-
-          <Image
-            src="/logos/unfinished-business.png"
-            alt="Unfinished Business"
-            width={600}
-            height={360}
-            unoptimized
-            className="mx-auto h-auto w-full max-w-[230px] object-contain"
-          />
 
           <div className="w-full space-y-2">
             <Image
