@@ -294,7 +294,7 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
             />
             <div className="grid grid-cols-2 gap-4 text-xs font-semibold uppercase tracking-[0.2em] text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
               <span>Nasir Core</span>
-              <span>Rob Colon</span>
+              <span>Lance Stephenson</span>
             </div>
           </div>
 
