@@ -262,6 +262,18 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
             </div>
           </div>
 
+          <div className="w-full max-w-[300px] pt-1">
+            <Image
+              src="/players/lance-stephenson-clean.png"
+              alt="Lance Stephenson"
+              width={1206}
+              height={992}
+              unoptimized
+              priority
+              className="mx-auto h-auto w-full object-contain drop-shadow-[0_0_24px_rgba(251,191,36,0.22)]"
+            />
+          </div>
+
           <Image
             src="/logos/unfinished-business.png"
             alt="Unfinished Business"
@@ -334,9 +346,21 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
             </span>{" "}
             and{" "}
             <span className="font-semibold text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
+              Lance Stephenson
+            </span>{" "}
+            featuring{" "}
+            <span className="font-semibold text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
               Rob Colon
             </span>
-            , featuring your favorite celebrities, top high schoolers, middle
+            ,{" "}
+            <span className="font-semibold text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
+              Whit3 Iverson
+            </span>
+            ,{" "}
+            <span className="font-semibold text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
+              Amplus
+            </span>
+            , and your favorite celebrities, top high schoolers, middle
             schoolers, and college players across the country.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">

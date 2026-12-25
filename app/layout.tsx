@@ -8,8 +8,8 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: "swagsxn | Creator Vault & Exclusive Media",
-  description: "Exclusive songs, music videos, and vault access with yearly & lifetime subscription.",
+  title: "Aura Global TV | Entertainment for US by US",
+  description: "Aura Global TV — Entertainment for US by US. Draft Day 2nd Annual Celebrity Charity Basketball Game.",
 }
 
 export const viewport: Viewport = {
