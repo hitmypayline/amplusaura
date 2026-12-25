@@ -263,17 +263,19 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
               </div>
             </div>
 
-            <div className="relative z-10 -mt-10 w-[195px] sm:-mt-12 sm:w-[220px]">
-              <div className="pointer-events-none absolute inset-x-0 top-6 bottom-6 rounded-full bg-purple-600/25 blur-2xl" />
-              <Image
-                src="/players/lance-stephenson-clean.png"
-                alt="Lance Stephenson"
-                width={1206}
-                height={992}
-                unoptimized
-                priority
-                className="relative mx-auto h-auto w-full object-contain"
-              />
+            <div className="relative z-10 -mt-6 flex flex-col items-center sm:-mt-8">
+              <div className="pointer-events-none absolute inset-x-0 top-4 bottom-2 rounded-full bg-purple-600/25 blur-2xl" />
+              <div className="relative h-[145px] w-[200px] overflow-hidden sm:h-[165px] sm:w-[225px]">
+                <Image
+                  src="/players/lance-stephenson-clean.png"
+                  alt="Lance Stephenson"
+                  width={1206}
+                  height={992}
+                  unoptimized
+                  priority
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
             </div>
 
             <Image
@@ -282,11 +284,11 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
               width={600}
               height={360}
               unoptimized
-              className="relative z-20 mx-auto -mt-12 h-auto w-full max-w-[235px] object-contain sm:-mt-14 sm:max-w-[255px]"
+              className="relative z-20 mx-auto mt-1 h-auto w-full max-w-[235px] object-contain sm:max-w-[260px]"
             />
           </div>
 
-          <div className="w-full space-y-2">
+          <div className="w-full space-y-2.5">
             <Image
               src="/logos/monstarrs-vs-league.png"
               alt="The MonSTARRS vs The League"
@@ -295,9 +297,14 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
               unoptimized
               className="mx-auto h-auto w-full max-w-[420px] object-contain"
             />
-            <div className="grid grid-cols-2 gap-4 text-xs font-semibold uppercase tracking-[0.2em] text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
+            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)] sm:text-xs">
               <span>Nasir Core</span>
-              <span>Lance Stephenson</span>
+              <span className="text-purple-400">|</span>
+              <span>Lance</span>
+              <span className="text-purple-400">|</span>
+              <span>Marcus</span>
+              <span className="text-purple-400">|</span>
+              <span>Rob Colon</span>
             </div>
           </div>
 
