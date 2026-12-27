@@ -64,7 +64,7 @@ export function VideoModal({ isOpen, onClose, item }: VideoModalProps) {
             {item.title}
           </DialogTitle>
           <DialogDescription className="text-xs text-white/70">
-            Exclusive studio visualizer by swagsxn · {item.genre ?? "4K Film"}
+            Exclusive studio visualizer by Amplus Aura · {item.genre ?? "4K Film"}
           </DialogDescription>
         </DialogHeader>
 
@@ -86,7 +86,7 @@ export function VideoModal({ isOpen, onClose, item }: VideoModalProps) {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/60 pt-1 border-t border-white/10">
             <div className="flex items-center gap-2">
-              <span className="font-medium text-white">swagsxn</span>
+              <span className="font-medium text-white">Amplus Aura</span>
               <span>·</span>
               <span>{item.releaseDate} Master</span>
               {item.genre && (

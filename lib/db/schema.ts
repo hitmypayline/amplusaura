@@ -1,4 +1,4 @@
-﻿import { pgTable, uuid, varchar, text, numeric, boolean, timestamp, jsonb } from "drizzle-orm/pg-core"
+﻿import { pgTable, uuid, varchar, text, numeric, boolean, timestamp, jsonb, integer } from "drizzle-orm/pg-core"
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -39,6 +39,11 @@ export const purchases = pgTable("purchases", {
   autoRenew: boolean("auto_renew").default(false).notNull(),
   expiresAt: timestamp("expires_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+})
+
+export const pageViews = pgTable("page_views", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  count: integer("count").notNull().default(0),
 })
 
 export type User = typeof users.$inferSelect

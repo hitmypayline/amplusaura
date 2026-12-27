@@ -10,7 +10,7 @@ export function ProfileAvatar({ size = 96 }: ProfileAvatarProps) {
       <div className="size-24 rounded-full overflow-hidden border border-border/80 shadow-md flex items-center justify-center bg-muted">
         <Image
           src="/avatar.jpg"
-          alt="swagsxn"
+          alt="Amplus Aura"
           width={size}
           height={size}
           priority

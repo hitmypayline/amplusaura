@@ -1,6 +1,7 @@
 ﻿"use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import {
   Eye,
@@ -18,7 +19,6 @@ import {
   FaEnvelope,
 } from "react-icons/fa6"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { ProfileAvatar } from "./profile-avatar"
 import { UserSubscription } from "./types"
 
@@ -35,13 +35,21 @@ export function HeroHeader({
   onToggleMute,
   onOpenMemberModal,
 }: HeroHeaderProps) {
-  const [viewCount, setViewCount] = useState(1918)
+  const [viewCount, setViewCount] = useState<number | null>(null)
+  const hasCountedRef = useRef(false)
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setViewCount((prev) => prev + (Math.random() > 0.6 ? 1 : 0))
-    }, 4500)
-    return () => clearInterval(timer)
+    if (hasCountedRef.current) return
+    hasCountedRef.current = true
+
+    fetch("/api/views", { method: "POST" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (typeof data?.count === "number") {
+          setViewCount(data.count)
+        }
+      })
+      .catch(() => {})
   }, [])
 
   const isSubscribed = subscription.tier !== "free"
@@ -91,30 +99,29 @@ export function HeroHeader({
       <div className="flex flex-col items-center text-center space-y-4 max-w-md w-full">
         <ProfileAvatar size={96} />
 
-        <div className="space-y-1">
-          <div className="flex items-center justify-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              swagsxn
-            </h1>
-            <Badge
-              variant="outline"
-              className="text-[10px] py-0 px-1.5 h-4 bg-transparent text-white border-white/25"
-            >
-              PRO
-            </Badge>
-          </div>
+        <div className="flex flex-col items-center justify-center">
+          <h1 className="sr-only">Amplus Aura</h1>
+          <Image
+            src="/logos/amplus-aura-chrome.png"
+            alt="Amplus Aura"
+            width={1600}
+            height={320}
+            unoptimized
+            priority
+            className="h-9 w-auto max-w-[260px] object-contain brightness-110 sm:h-11 sm:max-w-[320px]"
+          />
         </div>
 
         <div className="flex items-center gap-2.5 py-1">
           <Link
-            href="mailto:contact@swagsxn.art"
+            href="mailto:Amplus@auraglobaltv.com"
             aria-label="Email"
             className="p-2.5 rounded-full bg-transparent hover:bg-white/10 border border-white/20 text-white/90 hover:text-white transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center"
           >
             <FaEnvelope className="size-4" />
           </Link>
           <Link
-            href="https://youtube.com"
+            href="https://youtube.com/@amirandace?si=ybj4E8DLIpYBluZv"
             target="_blank"
             rel="noreferrer"
             aria-label="YouTube"
@@ -123,7 +130,7 @@ export function HeroHeader({
             <FaYoutube className="size-4" />
           </Link>
           <Link
-            href="https://instagram.com"
+            href="https://www.instagram.com/amirandace_?cnvx=eXZiN2Rqa3hweGRw&utm_source=qr"
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
@@ -132,7 +139,7 @@ export function HeroHeader({
             <FaInstagram className="size-4" />
           </Link>
           <Link
-            href="https://tiktok.com"
+            href="https://www.tiktok.com/@amirandace?_r=1&_t=ZP-9CZUG4Xulhe"
             target="_blank"
             rel="noreferrer"
             aria-label="TikTok"
@@ -141,7 +148,7 @@ export function HeroHeader({
             <FaTiktok className="size-4" />
           </Link>
           <Link
-            href="https://spotify.com"
+            href="https://open.spotify.com/artist/2VGP1rTUtke2n33PD7lGsV?si=v82iXimsSt-wsFX5QIosAA"
             target="_blank"
             rel="noreferrer"
             aria-label="Spotify"
@@ -153,7 +160,9 @@ export function HeroHeader({
 
         <div className="flex items-center gap-1.5 text-xs text-white/90 bg-transparent px-3 py-1 rounded-full border border-white/20">
           <Eye className="size-3.5" />
-          <span className="font-mono">{viewCount.toLocaleString()}</span>
+          <span className="font-mono">
+            {viewCount !== null ? viewCount.toLocaleString() : "—"}
+          </span>
           <span>views</span>
         </div>
       </div>

@@ -181,7 +181,7 @@ export function MediaCatalog({
                         ) : (
                           <Film className="size-3" />
                         )}
-                        <span>swagsxn</span>
+                        <span>Amplus Aura</span>
                       </span>
                       <span>•</span>
                       <span className="truncate">
