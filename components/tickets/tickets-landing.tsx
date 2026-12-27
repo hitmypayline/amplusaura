@@ -374,6 +374,57 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
           </p>
         </section>
 
+        <section className="mx-auto mt-10 max-w-xl overflow-hidden rounded-2xl border border-purple-500/20 bg-[#0b0812] bg-[radial-gradient(circle_at_50%_30%,rgba(147,51,234,0.22)_0%,rgba(11,8,18,0.98)_70%)] px-5 py-8 text-center sm:px-8">
+          <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-purple-300">
+            The Vision Behind Draft Day
+          </p>
+
+          <div className="relative mx-auto mt-4 flex max-w-[260px] flex-col items-center">
+            <div className="pointer-events-none absolute inset-x-4 top-6 bottom-10 rounded-full bg-purple-600/25 blur-2xl" />
+            <div className="relative h-[220px] w-[190px] overflow-hidden sm:h-[250px] sm:w-[215px]">
+              <Image
+                src="/players/amplus-aura-portrait.png"
+                alt="Amplus Aura"
+                width={1333}
+                height={2000}
+                unoptimized
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+            <Image
+              src="/logos/amplus-aura-chrome.png"
+              alt="Amplus Aura"
+              width={1600}
+              height={320}
+              unoptimized
+              className="relative z-10 -mt-10 h-auto w-full max-w-[300px] object-contain brightness-110"
+            />
+          </div>
+
+          <div className="mt-4 space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-purple-300">
+              Welcome to the Upgrade.
+            </p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/75">
+              Artist • Visionary • Creator
+            </p>
+          </div>
+
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/90">
+            Amplus Aura is the creator, artist, and visionary behind Draft Day.
+            Bridging the worlds of music, sports, entertainment, and culture, his
+            vision extends far beyond the court. This is more than a game. This
+            is the beginning of a movement.
+          </p>
+
+          <a
+            href="https://www.amplusaura.com"
+            className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl border border-purple-400/50 bg-transparent px-6 text-sm font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-purple-300 hover:bg-purple-500/15"
+          >
+            Discover Amplus Aura ↗
+          </a>
+        </section>
+
         <section id="tickets-section" className="mx-auto mt-12 max-w-xl space-y-6 border-t border-border pt-10">
           <div className="space-y-1 text-center">
             <h2 className="text-xl font-bold uppercase tracking-[0.16em] sm:text-2xl">
