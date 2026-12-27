@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Script from "next/script"
 import {
+  ArrowUpRight,
   CalendarDays,
   ChevronDown,
   ChevronRight,
@@ -374,43 +375,23 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
           </p>
         </section>
 
-        <section className="mx-auto mt-10 max-w-xl overflow-hidden rounded-2xl border border-purple-500/20 bg-[#0b0812] bg-[radial-gradient(circle_at_50%_30%,rgba(147,51,234,0.22)_0%,rgba(11,8,18,0.98)_70%)] px-5 py-8 text-center sm:px-8">
-          <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-purple-300">
+        <section className="mx-auto mt-10 max-w-sm border-t border-border pt-8 text-center">
+          <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-muted-foreground">
             The Vision Behind Draft Day
           </p>
 
-          <div className="relative mx-auto mt-4 flex max-w-[260px] flex-col items-center">
-            <div className="pointer-events-none absolute inset-x-4 top-6 bottom-10 rounded-full bg-purple-600/25 blur-2xl" />
-            <div className="relative h-[220px] w-[190px] overflow-hidden sm:h-[250px] sm:w-[215px]">
-              <Image
-                src="/players/amplus-aura-portrait.png"
-                alt="Amplus Aura"
-                width={1333}
-                height={2000}
-                unoptimized
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
+          <div className="mx-auto mt-3 w-[250px] sm:w-[290px]">
             <Image
-              src="/logos/amplus-aura-chrome.png"
+              src="/players/amplus-aura-portrait.png"
               alt="Amplus Aura"
-              width={1600}
-              height={320}
+              width={1333}
+              height={2000}
               unoptimized
-              className="relative z-10 -mt-10 h-auto w-full max-w-[300px] object-contain brightness-110"
+              className="mx-auto h-auto w-full object-contain"
             />
           </div>
 
-          <div className="mt-4 space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-purple-300">
-              Welcome to the Upgrade.
-            </p>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/75">
-              Artist • Visionary • Creator
-            </p>
-          </div>
-
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/90">
+          <p className="mx-auto mt-2 max-w-xs text-[11px] leading-relaxed text-muted-foreground">
             Amplus Aura is the creator, artist, and visionary behind Draft Day.
             Bridging the worlds of music, sports, entertainment, and culture, his
             vision extends far beyond the court. This is more than a game. This
@@ -419,9 +400,25 @@ export function TicketsLanding({ refCode = "" }: { refCode?: string }) {
 
           <a
             href="https://www.amplusaura.com"
-            className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl border border-purple-400/50 bg-transparent px-6 text-sm font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-purple-300 hover:bg-purple-500/15"
+            className="group relative mx-auto mt-4 flex w-full max-w-[260px] flex-col items-center justify-center gap-0.5 rounded-lg px-4 py-2 transition-opacity hover:opacity-90"
           >
-            Discover Amplus Aura ↗
+            <ArrowUpRight className="absolute top-1 right-1 size-3.5 text-zinc-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <Image
+              src="/logos/discover-chrome.png"
+              alt="Discover"
+              width={600}
+              height={120}
+              unoptimized
+              className="mx-auto h-4 w-auto object-contain"
+            />
+            <Image
+              src="/logos/amplus-aura-upgrade.png"
+              alt="Amplus Aura - Welcome to the Upgrade"
+              width={1200}
+              height={500}
+              unoptimized
+              className="mx-auto h-auto w-full max-w-[220px] object-contain"
+            />
           </a>
         </section>
 
