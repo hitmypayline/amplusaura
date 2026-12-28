@@ -95,7 +95,7 @@ export function HeroHeader({
         </div>
       </div>
 
-      <div className="flex flex-col items-center text-center space-y-4 max-w-md w-full">
+      <div className="mt-auto mb-8 flex flex-col items-center text-center space-y-3 max-w-md w-full sm:mb-12">
         <h1 className="sr-only">Amplus Aura</h1>
 
         <div className="flex items-center gap-2.5 py-1">
