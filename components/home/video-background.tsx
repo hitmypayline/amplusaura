@@ -1,6 +1,6 @@
 "use client"
 
-import { forwardRef } from "react"
+import { forwardRef, useEffect, useRef } from "react"
 
 interface VideoBackgroundProps {
   isMuted?: boolean
@@ -8,10 +8,26 @@ interface VideoBackgroundProps {
 
 export const VideoBackground = forwardRef<HTMLVideoElement, VideoBackgroundProps>(
   function VideoBackground({ isMuted = true }, ref) {
+    const localRef = useRef<HTMLVideoElement | null>(null)
+
+    useEffect(() => {
+      const video = localRef.current
+      if (!video) return
+      video.muted = isMuted
+      video.play().catch(() => {})
+    }, [isMuted])
+
     return (
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <video
-          ref={ref}
+          ref={(node) => {
+            localRef.current = node
+            if (typeof ref === "function") {
+              ref(node)
+            } else if (ref) {
+              ref.current = node
+            }
+          }}
           autoPlay
           loop
           muted={isMuted}

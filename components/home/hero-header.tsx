@@ -19,7 +19,6 @@ import {
   FaEnvelope,
 } from "react-icons/fa6"
 import { Button } from "@/components/ui/button"
-import { ProfileAvatar } from "./profile-avatar"
 import { UserSubscription } from "./types"
 
 interface HeroHeaderProps {
@@ -97,8 +96,6 @@ export function HeroHeader({
       </div>
 
       <div className="flex flex-col items-center text-center space-y-4 max-w-md w-full">
-        <ProfileAvatar size={96} />
-
         <div className="flex flex-col items-center justify-center">
           <h1 className="sr-only">Amplus Aura</h1>
           <Image
