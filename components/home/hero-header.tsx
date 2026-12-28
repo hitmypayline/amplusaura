@@ -96,18 +96,7 @@ export function HeroHeader({
       </div>
 
       <div className="flex flex-col items-center text-center space-y-4 max-w-md w-full">
-        <div className="flex flex-col items-center justify-center">
-          <h1 className="sr-only">Amplus Aura</h1>
-          <Image
-            src="/logos/amplus-aura-chrome.png"
-            alt="Amplus Aura"
-            width={1600}
-            height={320}
-            unoptimized
-            priority
-            className="h-9 w-auto max-w-[260px] object-contain brightness-110 sm:h-11 sm:max-w-[320px]"
-          />
-        </div>
+        <h1 className="sr-only">Amplus Aura</h1>
 
         <div className="flex items-center gap-2.5 py-1">
           <Link
@@ -162,6 +151,16 @@ export function HeroHeader({
           </span>
           <span>views</span>
         </div>
+
+        <Image
+          src="/logos/amplus-aura-chrome.png"
+          alt="Amplus Aura"
+          width={1600}
+          height={320}
+          unoptimized
+          priority
+          className="h-6 w-auto max-w-[180px] object-contain brightness-110 sm:h-7 sm:max-w-[210px]"
+        />
       </div>
 
       <button
